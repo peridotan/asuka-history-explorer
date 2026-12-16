@@ -1,0 +1,617 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Asuka History Explorer</title><style>body{font:15px/1.6 system-ui,sans-serif;background:#f5f3ee;color:#292c29;margin:0}header,main{max-width:1500px;margin:auto;padding:20px}header{border-bottom:1px solid #ccc}h1{margin:0;font-size:28px}small,.muted{color:#626963}button,select,input{font:inherit;padding:7px;border:1px solid #bbb;border-radius:6px;background:white}button{cursor:pointer}button:hover{background:#e0eae1}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}.scroll{overflow:auto;max-height:70vh;background:white;border:1px solid #d6d7d0;border-radius:8px}table{border-collapse:collapse;width:100%;min-width:1050px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e4df;vertical-align:top}th{position:sticky;top:0;background:#344d43;color:white;z-index:1}tr:hover td,tr.active td{background:#e9f1e9}td:first-child{white-space:nowrap}ruby rt{font-size:.65em;color:#5c655e}.noruby rt{display:none}.female{color:#9b4268}.male{color:#285b88}.era{font-size:12px;border-left:4px solid #648d76;padding-left:6px}.kofun{border-color:#ae8b53}.nara{border-color:#6488b0}aside{background:white;padding:18px;border:1px solid #d6d7d0;border-radius:8px;align-self:start}aside h2{margin-top:0}a{color:#285b70}summary{cursor:pointer}footer{padding-top:20px} @media(max-width:900px){.layout{grid-template-columns:1fr}.scroll{max-height:55vh}}
+*{box-sizing:border-box}body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;--paper:#fff;--ink:#292c29;--line:#d6d7d0;--hover:#e9f1e9}header,main{max-width:none;width:100%;margin:0;padding:10px 18px}header{flex:none}h1{font-size:22px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}.controls{gap:8px;margin:0;flex:none;font-size:13px}.controls button,.controls select,.controls input{padding:5px}.layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.layout.open{grid-template-columns:minmax(0,1fr) 330px}.scroll{max-height:none;min-height:0;background:var(--paper)}aside{display:none;overflow:auto;min-height:0;align-self:stretch;background:var(--paper);padding:12px}.open aside{display:block}table{min-width:1220px;font-size:13px;line-height:1.35}th,td{padding:5px 8px;border-color:var(--line)}td button{padding:3px 6px}td small{font-size:11px}tr:hover td,tr.active td{background:var(--hover)}.standard td{padding:10px 8px}.era{font-size:11px}.era.repeat{opacity:.48}footer{padding:0;flex:none;font-size:12px}footer details[open]{max-height:120px;overflow:auto}#closeDetail{float:right}#columns{position:relative}#columns>div{position:absolute;right:0;top:100%;z-index:5;background:var(--paper);border:1px solid var(--line);padding:10px;min-width:180px;box-shadow:0 4px 15px #0002}#columns label{display:block;white-space:nowrap}.dark{background:#171e1b;color:#e4e9e5;--paper:#222c27;--ink:#e4e9e5;--line:#43534a;--hover:#34483b}.dark button,.dark select,.dark input{background:#29372f;color:#e4e9e5;border-color:#526358}.dark small,.dark .muted,.dark ruby rt{color:#b4c3b8}.dark .female{color:#f0a4c5}.dark .male{color:#9ec8f3}.dark a{color:#9ec8f3}.dark aside,.dark .scroll{border-color:var(--line)}.dark button:hover{background:#43584a}@media(max-width:900px){.layout.open{grid-template-columns:minmax(0,1fr)}.open aside{position:fixed;right:8px;top:100px;bottom:8px;width:min(360px,95vw);z-index:4;box-shadow:0 0 20px #0004}.scroll{max-height:none}header,main{padding:8px}h1{font-size:19px}}
+header{padding:6px 18px}header h1{display:inline-block;margin:0 14px 0 0;font-size:21px}header>small{display:block;font-size:11px}main{padding-top:6px;gap:6px}.controls{gap:6px}.controls input,.controls select,.controls button{padding:4px}table{border-collapse:separate;border-spacing:0;line-height:1.35}th,td{padding:3px 7px}th{z-index:2}td button[data-year]{border:0;background:transparent;font-weight:600;color:inherit;padding:2px}td button[data-year]:hover{text-decoration:underline}.era.repeat{opacity:1}.era{color:var(--ink)}ruby{ruby-align:center;white-space:nowrap}ruby rt{font-size:.75em;line-height:1.15;color:#414b44;font-weight:500;letter-spacing:0}.dark ruby rt{color:#d0ddd4}.female small,.male small{color:inherit}td small{font-size:11px}td:nth-child(3){width:12%}td:nth-child(4){width:14%}td:nth-child(5){width:12%}td:nth-child(6){width:19%}td:nth-child(7){width:28%}.noruby rt{display:none}.scroll{scroll-padding-top:32px}header{line-height:1.4} ruby rt{line-height:1.35}td:nth-child(7)>div+div{border-top:1px dotted var(--line);margin-top:5px;padding-top:5px}.refs{font-size:12px;margin:6px 0 12px;overflow-wrap:anywhere}.sourceMark,.pending{color:var(--ink);opacity:.8}.sourceMark{font-size:10px}td:nth-child(3){width:10%}td:nth-child(4){width:13%}td:nth-child(5){width:11%}td:nth-child(6){width:17%}td:nth-child(7){width:32%}ruby rt{font-size:.75em;line-height:1.5}td{line-height:1.5}td:nth-child(3){width:9%}td:nth-child(4){width:11%}td:nth-child(5){width:11%}td:nth-child(6){width:16%}td:nth-child(7){width:26%}td:nth-child(8),td:nth-child(9){width:10%}.person{border-bottom:1px solid var(--line);padding:8px 0}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--paper);z-index:1}th:first-child{background:#344d43;z-index:3}td:nth-child(2){font-variant-numeric:tabular-nums}td:nth-child(n){width:auto}td:nth-child(8){min-width:240px}td:nth-child(7){min-width:150px}ruby rt{font-size:.76em;font-weight:500}ruby{white-space:normal}.unverified{color:var(--ink);opacity:.75;font-size:11px}.verified{color:#356a4d;font-size:11px}.dark .verified{color:#a8d9b4}aside h3{border-bottom:1px solid var(--line);padding-bottom:4px;margin:18px 0 8px}aside h4{margin:12px 0 4px}aside p{margin:5px 0 10px}aside .refs>small{display:block}.palace-row{border-bottom:1px solid var(--line);padding-bottom:10px}.controls input#q{width:200px}.scroll:focus-visible{outline:2px solid #648d76}tr.active td:first-child{background:var(--hover)}@media print{body{height:auto;overflow:visible;background:white;color:black}header,main{display:block}.controls,aside,footer{display:none!important}.layout,.scroll{display:block!important;overflow:visible;border:none}table{min-width:0;font-size:9px}th,td{position:static!important;padding:3px}tr{break-inside:avoid}ruby rt{font-size:7px}}
+
+/* Readable ruby and resilient narrow layouts. */ 
+table{min-width:1120px;table-layout:auto}th,td{vertical-align:top}th{line-height:1.35}td:first-child,th:first-child{min-width:78px}td:nth-child(2),th:nth-child(2){min-width:57px}td:nth-child(3){min-width:95px}td:nth-child(4){min-width:124px}td:nth-child(5){min-width:110px}td:nth-child(6){min-width:110px}td:nth-child(7){min-width:140px}td:nth-child(8){min-width:200px}td:nth-child(9),td:nth-child(10){min-width:95px}td:nth-child(8)>div+div{border-top:1px dotted var(--line);margin-top:5px;padding-top:5px}ruby{white-space:nowrap;ruby-position:over}rt{font-size:.72em;line-height:1.25;font-weight:500}td{line-height:1.55}.reading-note{display:block;font-size:11px;color:var(--ink);opacity:.8}.era{white-space:nowrap}th[hidden],td[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #517e6a;outline-offset:2px}.controls{align-items:center}.controls label{white-space:nowrap}.controls #q{max-width:100%;flex:0 1 200px}.scroll{overscroll-behavior:contain}.layout.open aside{min-width:0;overflow-wrap:anywhere}aside ruby{max-width:100%}#columns[open]{z-index:6}.table-empty{padding:16px!important}.row-year:focus-visible{outline:2px solid #517e6a} 
+@media(max-width:600px){header h1{display:block;font-size:18px}.controls{font-size:12px;max-height:32dvh;overflow:auto;padding-bottom:3px;align-content:start}.controls #q{flex:1 1 180px;min-width:0}.open aside{top:8px;bottom:8px;max-width:calc(100vw - 16px);width:calc(100vw - 16px)}#columns>div{position:static}footer details[open]{max-height:90px}table{min-width:1120px}} 
+@media print{table{min-width:0!important}td,th{min-width:0!important}ruby{white-space:normal}}
+
+.detail-item{margin:8px 0 14px;overflow-wrap:anywhere}
+aside{overflow-wrap:anywhere}aside a{overflow-wrap:anywhere}
+td:nth-child(8){min-width:235px}td:nth-child(7){min-width:150px}
+th,td{line-height:1.55}ruby rt{font-size:.76em;line-height:1.2}
+th:first-child,td:first-child{position:static}
+th:nth-child(2),td:nth-child(2){position:sticky;left:0;background:var(--paper);z-index:1}
+th:nth-child(2){background:#344d43;color:white;z-index:3;top:0}
+tr.active td:nth-child(2){background:var(--hover)}
+@media(max-width:600px){main{padding:6px 8px} .controls{max-height:37dvh}table{font-size:13px}.scroll{min-height:100px}.open aside{position:fixed;inset:8px;width:auto;max-width:none;padding:12px;z-index:5}aside button#closeDetail{position:sticky;top:0;z-index:2;background:var(--paper);color:var(--ink)}}
+@media print{th:nth-child(2),td:nth-child(2){position:static} }
+/* rc3: keep the era heading vertically sticky, not horizontally sticky. */
+@media screen {
+  th:first-child{position:sticky;top:0;left:auto;z-index:2;background:#344d43;color:white}
+  td:first-child{position:static;z-index:auto}
+  td:nth-child(4)>div+div,td:nth-child(6)>div+div{margin-top:5px}
+}
+</style><header><small>歴史学習資料集 / v1.0.1</small><h1>Asuka History Explorer</h1>古墳時代から奈良時代へ — 500〜720年の統合年表</header><main><div class="controls"><label>時代 <select id="era"><option value="">すべて</option><option>古墳時代</option><option>飛鳥時代</option><option>奈良時代</option></select></label><label><input type="checkbox" id="ruby" checked> 読み仮名</label><label>分野 <select id="category"><option value="">すべて</option></select></label><label><input type="checkbox" id="major"> 登録事項のある年のみ</label><input id="q" aria-label="年・人物・宮都・事件を検索" placeholder="年・人物・宮都・事件を検索"><button id="reset">リセット</button><label>天皇 <select id="ruler"><option value="">すべて</option></select></label><label>西暦 <input id="jump" type="text" inputmode="numeric" pattern="[0-9０-９]{3}" maxlength="3" value="592" style="width:76px"></label><button id="go">移動</button><label><input id="standard" type="checkbox"> 標準表示</label><label><input id="dark" type="checkbox"> ダーク</label><details id="columns"><summary>表示列</summary><div id="columnOptions"></div></details><button id="catalog">人物・系譜</button><button id="palaceCatalog">宮都一覧</button><button id="sourceCatalog">出典一覧</button><button id="detailToggle">詳細を開く</button><span id="count" role="status" aria-live="polite"></span></div><div class="layout"><div class="scroll" tabindex="0" aria-label="年表（横・縦スクロール）"><table><thead><tr><th scope="col">時代</th><th scope="col">西暦</th><th scope="col">元号・治世</th><th scope="col">天皇・統治者</th><th scope="col">皇太子等</th><th scope="col">主要政治担当者</th><th scope="col">宮都・所在地</th><th scope="col">国内の出来事・関係者</th><th scope="col">中国</th><th scope="col">朝鮮半島・周辺</th></tr></thead><tbody id="rows"></tbody></table></div><aside id="detail" aria-label="年別詳細"></aside></div><footer><details><summary>収録方針・出典の見方</summary><p>時代区分は便宜上592年・710年を境界とする。飛鳥時代の開始には538年・552年説もある。年単位の年表のため交代・遷都した年は前後を併記。治世経過年は原則として即位西暦との差による概算。推古の紀年は［BA］を参照（592年即位、593年元年）。年齢も西暦差（満年齢ではない）。古い生年には推定・伝承を含み、「伝」で示す。生年の個別史料照合は未完了。実際の誕生日や数え年による年齢とは異なる。天武の生年は諸説のため年齢を断定しない。古代の在位年には異説がある。532〜533年は継体・安閑・欽明の継承に関する紀年の違いがあるため、統治者を断定していない。宮都・皇太子・役職の「未確認」は不在を意味しない。［A］等は関連出典ID。資料を再確認できた年・概要と参照候補を区別する。史料の紀年を西暦年に対応させる学習表であり、全日付をグレゴリオ暦へ換算した表ではない。宮の年範囲は文献上の遷宮・治世から整理した参考で、全期間の居住を考古学的に証明したものではない。読み・系譜・史料異説の逐条校訂は未完了。国外事項は、飛鳥時代の国際関係を把握するため独立した関連資料で確認した基準年・交流に限定した抜粋であり、網羅年表ではない。未収録・表中の「—」は事件や役職の不在を意味しない。</p></details><p>Copyright (c) 2026 peridotan — <a href="LICENSE">独自プログラム：MIT</a> / <a href="CONTENT-LICENSE.md">独自歴史コンテンツ：CC BY 4.0</a>（権利保有範囲のみ・第三者著作物除外） / <a href="SOURCES.md">出典</a></p></footer></main><script>const rulers=[[500, 506, "武烈", "ぶれつ", "男"], [507, 531, "継体", "けいたい", "男"], [534, 535, "安閑", "あんかん", "男"], [535, 539, "宣化", "せんか", "男"], [539, 571, "欽明", "きんめい", "男"], [572, 585, "敏達", "びだつ", "男"], [585, 587, "用明", "ようめい", "男"], [587, 592, "崇峻", "すしゅん", "男"], [592, 628, "推古", "すいこ", "女"], [629, 641, "舒明", "じょめい", "男"], [642, 645, "皇極", "こうぎょく", "女"], [645, 654, "孝徳", "こうとく", "男"], [655, 661, "斉明", "さいめい", "女"], [661, 668, "中大兄皇子（称制）", "なかのおおえのみこ", "男"], [668, 671, "天智", "てんじ", "男"], [672, 672, "弘文（即位に異説）", "こうぶん", "男"], [673, 686, "天武", "てんむ", "男"], [686, 690, "鸕野讃良皇女（称制）", "うののさららのみこ", "女"], [690, 697, "持統", "じとう", "女"], [697, 707, "文武", "もんむ", "男"], [707, 715, "元明", "げんめい", "女"], [715, 720, "元正", "げんしょう", "女"]];const palaces=[[587,592,"倉梯柴垣宮","くらはしのしばがきのみや","奈良県桜井市周辺（暫定・未照合）"],[592, 602, "豊浦宮", "とゆらのみや", "奈良県明日香村"], [603, 628, "小墾田宮", "おはりだのみや", "奈良県明日香村周辺"], [630, 636, "飛鳥岡本宮", "あすかのおかもとのみや", "奈良県明日香村"], [636, 639, "田中宮", "たなかのみや", "奈良県橿原市周辺（推定）"], [640, 641, "百済宮", "くだらのみや", "所在地に諸説"], [642, 643, "小墾田宮", "おはりだのみや", "奈良県明日香村周辺"], [643, 645, "飛鳥板蓋宮", "あすかのいたぶきのみや", "奈良県明日香村"], [645, 654, "難波（長柄豊碕宮は651年完成）", "なにわ・ながらのとよさきのみや", "大阪府大阪市"], [655, 655, "飛鳥板蓋宮・飛鳥川原宮", "あすかのいたぶきのみや・あすかのかわらのみや", "奈良県明日香村"], [656, 667, "後飛鳥岡本宮", "のちのあすかのおかもとのみや", "奈良県明日香村"], [661, 661, "朝倉橘広庭宮（行宮）", "あさくらのたちばなのひろにわのみや", "福岡県朝倉市周辺"], [667, 672, "近江大津宮", "おうみのおおつのみや", "滋賀県大津市"], [672, 694, "飛鳥浄御原宮", "あすかのきよみはらのみや", "奈良県明日香村"], [694, 710, "藤原宮", "ふじわらのみや", "奈良県橿原市"], [710, 720, "平城宮", "へいじょうきゅう", "奈良県奈良市"]];const events=[["538", "仏教公伝（538年説）", "ぶっきょうこうでん", "宗教", "百済・欽明天皇（年代に異説）", "仏教伝来の年代には552年説もある。"], ["552", "仏教公伝（552年説）", "ぶっきょうこうでん", "宗教", "百済・欽明天皇", "日本書紀に基づく年代。"], ["587", "丁未の乱", "ていびのらん", "政治", "蘇我馬子（そがのうまこ）・物部守屋（もののべのもりや）", "蘇我氏側が勝利。"], ["592", "推古天皇即位", "すいこてんのうそくい", "皇位", "推古天皇・蘇我馬子", "崇峻天皇の死後に即位。"], ["593", "厩戸皇子の国政参画", "うまやどのみこのこくせいさんかく", "政治", "厩戸皇子（うまやどのみこ／おうじ）", "皇太子・摂政とされるが制度や実態に議論がある。"], ["600", "遣隋使", "けんずいし", "外交", "倭国・隋", "隋書に記録される。"], ["603", "冠位十二階", "かんいじゅうにかい", "制度", "推古天皇・厩戸皇子・蘇我馬子", "官人の冠位制度。"], ["604", "十七条憲法", "じゅうしちじょうけんぽう", "制度", "厩戸皇子", "日本書紀が伝える制定年。"], ["607", "遣隋使派遣", "けんずいし", "外交", "小野妹子（おののいもこ）・煬帝（ようだい）", "隋への使節派遣。"], ["622", "厩戸皇子死去", "うまやどのみこしきょ", "人物", "厩戸皇子", "没年には史料上の異説がある。"], ["630", "遣唐使派遣", "けんとうし", "外交", "犬上御田鍬（いぬかみのみたすき）", "唐への使節派遣。"], ["643", "上宮王家の滅亡", "じょうぐうおうけのめつぼう", "政治", "山背大兄王（やましろのおおえのおう）・蘇我入鹿（そがのいるか）", "上宮王家が滅亡。"], ["645", "乙巳の変", "いっしのへん／いつしのへん", "政治", "中大兄皇子（なかのおおえのみこ）・中臣鎌足（なかとみのかまたり）・蘇我入鹿", "蘇我本宗家が滅亡し皇極天皇が譲位。"], ["646", "改新の詔", "かいしんのみことのり", "制度", "孝徳天皇・中大兄皇子", "日本書紀が伝える改革方針。内容の成立過程に議論がある。"], ["650", "白雉改元", "はくちかいげん", "制度", "孝徳天皇", "元号を白雉とする。"], ["663", "白村江の戦い", "はくすきのえのたたかい／はくそんこうのたたかい", "外交", "倭国・百済復興勢力・唐・新羅", "倭国側が敗北。"], ["664", "水城築造", "みずきちくぞう", "国防", "中大兄皇子", "九州の防衛体制整備。"], ["667", "近江遷都", "おうみせんと", "宮都", "中大兄皇子", "近江大津宮へ移る。"], ["672", "壬申の乱", "じんしんのらん", "政治", "大海人皇子（おおあまのみこ）・大友皇子（おおとものみこ）", "大海人皇子側が勝利。"], ["681", "律令編纂の命令", "りつりょうへんさん", "制度", "天武天皇・草壁皇子（くさかべのみこ）", "律令編纂が命じられる。"], ["684", "八色の姓", "やくさのかばね", "制度", "天武天皇", "氏族秩序の再編。"], ["689", "飛鳥浄御原令", "あすかのきよみはらりょう", "制度", "鸕野讃良皇女", "令が諸司に頒布される。"], ["694", "藤原京遷都", "ふじわらきょうせんと", "宮都", "持統天皇", "藤原宮へ移る。"], ["701", "大宝律令", "たいほうりつりょう", "制度", "文武天皇・刑部親王（おさかべしんのう）・藤原不比等（ふじわらのふひと）", "律令国家の制度整備。"], ["708", "和同開珎", "わどうかいちん／わどうかいほう", "文化", "元明天皇", "銭貨の発行。"], ["710", "平城京遷都", "へいじょうきょうせんと", "宮都", "元明天皇", "奈良時代の開始とする一般的区分。"], ["712", "古事記成立", "こじき", "文化", "太安万侶（おおのやすまろ）・稗田阿礼（ひえだのあれ）", "元明天皇に献上。"], ["720", "日本書紀成立", "にほんしょき", "文化", "舎人親王（とねりしんのう）", "編纂された歴史書。"]];events.push(...[["592", "崇峻天皇殺害", "すしゅんてんのうさつがい", "政治", "崇峻天皇・蘇我馬子", "日本書紀が伝える政変。"], ["608", "遣隋使帰国", "けんずいしきこく", "外交", "小野妹子", "隋の使節も来倭。"], ["626", "蘇我馬子死去", "そがのうまこしきょ", "人物", "蘇我馬子", "大臣の死去。"], ["641", "舒明天皇崩御", "じょめいてんのうほうぎょ", "皇位", "舒明天皇", "翌年皇極天皇が即位。"], ["647", "七色十三階の冠位", "ななしきじゅうさんかいのかんい", "制度", "孝徳天皇", "冠位制度の改定。"], ["649", "蘇我倉山田石川麻呂死去", "そがのくらやまだのいしかわまろしきょ", "政治", "蘇我倉山田石川麻呂", "右大臣の死去。"], ["654", "孝徳天皇崩御", "こうとくてんのうほうぎょ", "皇位", "孝徳天皇", "翌年斉明天皇が重祚。"], ["661", "斉明天皇崩御", "さいめいてんのうほうぎょ", "皇位", "斉明天皇・中大兄皇子", "中大兄皇子の称制へ。"], ["668", "天智天皇即位", "てんじてんのうそくい", "皇位", "天智天皇", "称制を経て即位。"], ["673", "天武天皇即位", "てんむてんのうそくい", "皇位", "天武天皇", "壬申の乱後に即位。"], ["686", "天武天皇崩御", "てんむてんのうほうぎょ", "皇位", "天武天皇・鸕野讃良皇女", "皇后の称制へ。"], ["690", "持統天皇即位", "じとうてんのうそくい", "皇位", "持統天皇", "称制を経て即位。"], ["697", "文武天皇即位", "もんむてんのうそくい", "皇位", "持統天皇・文武天皇", "持統天皇が譲位。"]]);const foreign={"589": "隋が中国を統一", "618": "唐成立", "660": "百済滅亡", "668": "高句麗滅亡", "676": "唐・新羅戦争終結", "690": "武周成立", "698": "渤海成立", "705": "唐復興"};rulers.forEach(a=>{if(!a[2].includes('皇子')&&!a[2].includes('皇女')){a[2]=a[2].replace('（','天皇（');if(!a[2].includes('天皇'))a[2]+='天皇';a[3]+='てんのう'}});const $=id=>document.getElementById(id);const rub=(n,r)=>{let reading=String(r||'').split('／')[0],name=String(n);if(name==='難波宮（長柄豊碕宮）')return '<ruby>難波宮<rt>なにわのみや</rt></ruby>（<ruby>長柄豊碕宮<rt>ながらのとよさきのみや</rt></ruby>）';let i=name.indexOf('（');return i>0?'<ruby>'+name.slice(0,i)+'<rt>'+reading+'</rt></ruby>'+name.slice(i):'<ruby>'+name+'<rt>'+reading+'</rt></ruby>';};const readings={"有間皇子":"ありまのみこ","藤原鎌足":"ふじわらのかまたり","蘇我倉山田石川麻呂":"そがのくらやまだのいしかわまろ","蘇我馬子":"そがのうまこ","物部守屋":"もののべのもりや","蘇我入鹿":"そがのいるか","中臣鎌足":"なかとみのかまたり","厩戸皇子":"うまやどのみこ","中大兄皇子":"なかのおおえのみこ","大海人皇子":"おおあまのみこ","大友皇子":"おおとものみこ","草壁皇子":"くさかべのみこ","鸕野讃良皇女":"うののさららのみこ","小野妹子":"おののいもこ","煬帝":"ようだい","犬上御田鍬":"いぬかみのみたすき","山背大兄王":"やましろのおおえのおう","刑部親王":"おさかべしんのう","藤原不比等":"ふじわらのふひと","太安万侶":"おおのやすまろ","稗田阿礼":"ひえだのあれ","舎人親王":"とねりしんのう","百済":"くだら","高句麗":"こうくり","新羅":"しらぎ","倭国":"わこく","隋":"ずい","唐":"とう","武周":"ぶしゅう","渤海":"ぼっかい","大化":"たいか","白雉":"はくち","朱鳥":"しゅちょう","大宝":"たいほう","慶雲":"けいうん","和銅":"わどう","霊亀":"れいき","養老":"ようろう","古墳時代":"こふんじだい","飛鳥時代":"あすかじだい","奈良時代":"ならじだい","明日香村":"あすかむら","橿原市":"かしはらし"};rulers.forEach(a=>{if(!a[2].includes('（'))readings[a[2]]=a[3]});Object.assign(readings,{"鞍作止利":"くらつくりのとり","阿倍比羅夫":"あべのひらふ","武寧王":"ぶねいおう","玄奘":"げんじょう","北魏":"ほくぎ","西魏":"せいぎ","北周":"ほくしゅう","大加耶":"だいかや","高昌":"こうしょう","西突厥":"にしとっけつ","磐井":"いわい"});let rx=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');function annotate(s){return s.replace(/（[ぁ-ゖ／]+）/g,'').replace(rx,n=>rub(n,readings[n]))}const era=y=>y<592?'古墳時代':y<710?'飛鳥時代':'奈良時代';const heirs=y=>y>=593&&y<=622?'厩戸皇子（伝承・制度に議論）':y>=645&&y<=654?'中大兄皇子（皇太子とされる）':y>=679&&y<=680?['草壁皇子','後継候補とする解釈（立太子は681年説）',['R','DO']]:y>=681&&y<=689?'草壁皇子（立太子・689年死去）':'未確認';const heirRuby=s=>s.startsWith('厩戸')?rub('厩戸皇子','うまやどのみこ')+'（伝承・諸説）':s.startsWith('中大兄')?rub('中大兄皇子','なかのおおえのみこ'):s.startsWith('草壁')?rub('草壁皇子','くさかべのみこ')+'（在任期は詳細参照）':s.startsWith('軽')?rub('軽皇子','かるのみこ'):'未確認';const gengoBase=y=>y>=645&&y<650?'大化 '+(y-644):y>=650&&y<=654?'白雉 '+(y-649):y===686?'朱鳥 元年（年内）':y>=701&&y<=704?'大宝 '+(y-700):y>=704&&y<=708?'慶雲 '+(y-703):y>=708&&y<=715?'和銅 '+(y-707):y>=715&&y<=717?'霊亀 '+(y-714):y>=717?'養老 '+(y-716):'元号なし';const gengo=y=>({645:"大化 元年（年内）",650:"大化6年 → 白雉元年",686:"朱鳥 元年（年内）",701:"大宝 元年（年内）",704:"大宝4年 → 慶雲元年",708:"慶雲5年 → 和銅元年",715:"和銅8年 → 霊亀元年",717:"霊亀3年 → 養老元年"}[y]||gengoBase(y));const sources={A:['古都飛鳥保存財団「飛鳥時代前後の年表」','https://www.asukabito.or.jp/chronology.html'],B:['国営飛鳥歴史公園「飛鳥の歴史」',''],C:['奈良県 歴史展示・歴史ストーリー（26頁）','https://www.pref.nara.jp/secure/175396/24-26.pdf#page=3'],D:['飛鳥資料館「館長からのごあいさつ」','https://www.nabunken.go.jp/asuka/about/index.html']};
+const evidence={"仏教公伝（538年説）":['A'],"仏教公伝（552年説）":['A'],"推古天皇即位":['A','C','D'],"崇峻天皇殺害":['A','C'],"厩戸皇子の国政参画":['A'],"冠位十二階":['A','C'],"十七条憲法":['A','C'],"遣隋使派遣":['A'],"厩戸皇子死去":['A'],"上宮王家の滅亡":['A'],"乙巳の変":['A','B','C'],"改新の詔":['C'],"白村江の戦い":['A'],"壬申の乱":['A'],"八色の姓":['A'],"藤原京遷都":['A','D'],"大宝律令":['A'],"平城京遷都":['A'],"古事記成立":['A'],"日本書紀成立":['A'],"天武天皇即位":['A'],"持統天皇即位":['A'],"文武天皇即位":['A'],"飛鳥寺造営開始":['D'],"飛鳥寺完成":['C'],"有間皇子死去":['A'],"藤原鎌足死去":['A'],"天智天皇崩御":['A'],"藤原不比等死去":['A']};
+function refs(ids,scope){return ids?.length?`<div class="refs"><strong>関連出典（${scope}）</strong>${ids.map(id=>`<div>${sourceLink(id)}</div>`).join('')}<small>参照先（既存資料を含む）。年・概要の関連資料。読み・関係者・詳細説明・異説は別途照合待ち。</small></div>`:'<small class="pending">個別出典：未照合</small>'}
+events.push(['588','飛鳥寺造営開始','あすかでらぞうえいかいし','宗教','蘇我馬子','飛鳥寺の造営が始まる。'],['596','飛鳥寺完成','あすかでらかんせい','宗教','蘇我馬子','飛鳥寺の完成。'],['658','有間皇子死去','ありまのみこしきょ','政治','有間皇子','有間皇子が処刑される。'],['669','藤原鎌足死去','ふじわらのかまたりしきょ','人物','藤原鎌足','鎌足が死去。'],['671','天智天皇崩御','てんじてんのうほうぎょ','皇位','天智天皇','天智天皇が崩御。'],['720','藤原不比等死去','ふじわらのふひとしきょ','人物','藤原不比等','不比等が死去。']);
+sources.E=["奈良文化財研究所 関連年表", "https://repository.nabunken.go.jp/dspace/bitstream/11177/3852/1/AA11740015_2009_059_066.pdf#page=6"];sources.F=["福井県文書館「福井県史年表（507〜700年）」：日本書紀等", "https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/chrn01.html"];
+events.push(["527", "磐井の乱", "いわいのらん", "政治", "筑紫国造磐井", "筑紫で反乱が起きる。"]);evidence["磐井の乱"]=["F"];
+events.push(["584", "仏殿の造営", "ぶつでんのぞうえい", "宗教", "蘇我馬子", "日本書紀の敏達13年条は、馬子が仏像を安置し祀ったことを伝える。"]);evidence["仏殿の造営"]=["A"];
+events.push(["603", "小墾田宮への移転", "おはりだのみやへのいてん", "宮都", "推古天皇", "宮を移す。"]);evidence["小墾田宮への移転"]=["C"];
+events.push(["606", "飛鳥大仏の造像", "あすかだいぶつのぞうぞう", "文化", "鞍作止利", "奈良県資料ではこの年に造像・安置。完成年には別の記載もある。"]);evidence["飛鳥大仏の造像"]=["C"];
+events.push(["629", "舒明天皇即位", "じょめいてんのうそくい", "皇位", "舒明天皇", "即位。"]);evidence["舒明天皇即位"]=["A"];
+events.push(["636", "田中宮への移転", "たなかのみやへのいてん", "宮都", "舒明天皇", "宮を移す。"]);evidence["田中宮への移転"]=["C"];
+events.push(["641", "山田寺造営開始", "やまだでらぞうえいかいし", "宗教", "蘇我倉山田石川麻呂", "寺院の造営開始。関係者は別途照合。"]);evidence["山田寺造営開始"]=["E"];
+events.push(["642", "皇極天皇即位", "こうぎょくてんのうそくい", "皇位", "皇極天皇", "即位。"]);evidence["皇極天皇即位"]=["A"];
+events.push(["653", "遣唐使出発", "けんとうししゅっぱつ", "外交", "未照合", "唐へ使節を送る。"]);evidence["遣唐使出発"]=["A"];
+events.push(["658", "阿倍比羅夫の遠征", "あべのひらふのえんせい", "外交", "阿倍比羅夫", "蝦夷方面への遠征。"]);evidence["阿倍比羅夫の遠征"]=["F"];
+events.push(["670", "庚午年籍", "こうごねんじゃく", "制度", "天智天皇", "戸籍の作成。"]);evidence["庚午年籍"]=["E"];
+events.push(["707", "文武天皇崩御・元明天皇即位", "もんむてんのうほうぎょ・げんめいてんのうそくい", "皇位", "文武天皇・元明天皇", "皇位継承。"]);evidence["文武天皇崩御・元明天皇即位"]=["A"];
+events.push(["714", "播磨国風土記", "はりまのくにふどき", "文化", "未照合", "財団年表が示す成立年。"]);evidence["播磨国風土記"]=["A"];
+evidence["飛鳥寺造営開始"]=["E"];evidence["丁未の乱"]=["F"];evidence["水城築造"]=[];
+const china={"589": "隋が中国を統一", "611": "隋の高句麗遠征期（611～614年）", "618": "唐成立", "627": "唐・貞観元年（太宗の治世）", "646": "玄奘・弁機による大唐西域記成立"} , korea={"528": "新羅の仏教公認（528年説、527年説も）", "660": "百済滅亡", "668": "高句麗滅亡", "676": "唐・新羅戦争の終結期（676年頃）", "698": "渤海成立"};function east(d,k){let v=(k==='china'?china:korea)[d.y],ids=foreignIds(d.y,k);return v?annotate(v)+' <small>'+(ids.length?ids.map(x=>'['+x+']').join(''):'年・概要未照合')+'</small>':'—';}
+const people={"厩戸皇子": ["うまやどのみこ／うまやどのおうじ", "聖徳太子", "推古朝の政治に関与。皇太子・摂政の実態には議論。"], "蘇我馬子": ["そがのうまこ", "大臣", "仏教受容と飛鳥寺造営に関与。"], "中大兄皇子": ["なかのおおえのみこ／なかのおおえのおうじ", "天智天皇", "乙巳の変・称制・近江遷都に関与。"], "中臣鎌足": ["なかとみのかまたり", "藤原鎌足", "乙巳の変に関与。"], "大海人皇子": ["おおあまのみこ／おおあまのおうじ", "天武天皇", "壬申の乱後に即位。"], "草壁皇子": ["くさかべのみこ", "日並知皇子", "天武・持統の子とされる。系譜は未照合。"]};function personLinks(d){return Object.entries(people).filter(([n])=>JSON.stringify(d).includes(n)).map(([n,a])=>`<details class="person"><summary>${rub(n,a[0].split("／")[0])}</summary><p>読み：${a[0]}<br>別名等：${a[1]}<br>${a[2]}</p><small>人物情報・読みの個別出典：未照合</small></details>`).join("")||"未収録";}
+sources.G=["奈良国立文化財研究所概要・飛鳥藤原京関係略年表（16頁）","https://sitereports.nabunken.go.jp/files/attach/22/22685/16639_1_%E5%A5%88%E8%89%AF%E5%9B%BD%E7%AB%8B%E6%96%87%E5%8C%96%E8%B2%A1%E7%A0%94%E7%A9%B6%E6%89%80%E6%A6%82%E8%A6%81.pdf#page=17"];
+events.push(["601", "斑鳩宮造営", "いかるがのみやぞうえい", "宮都", "厩戸皇子", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["斑鳩宮造営"]=["G"];
+events.push(["606", "坂田寺造営", "さかたでらぞうえい", "宗教", "未照合", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["坂田寺造営"]=["G"];
+events.push(["607", "法隆寺造営開始", "ほうりゅうじぞうえいかいし", "宗教", "厩戸皇子", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["法隆寺造営開始"]=["G"];
+events.push(["639", "百済大寺造営開始", "くだらおおでらぞうえいかいし", "宗教", "舒明天皇", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["百済大寺造営開始"]=["G"];
+events.push(["640", "百済宮への移転", "くだらのみやへのいてん", "宮都", "舒明天皇", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["百済宮への移転"]=["G"];
+events.push(["643", "飛鳥板蓋宮への移転", "あすかのいたぶきのみやへのいてん", "宮都", "皇極天皇", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["飛鳥板蓋宮への移転"]=["G"];
+events.push(["653", "飛鳥河辺行宮への移動", "あすかのかわべのかりみやへのいどう", "宮都", "中大兄皇子", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["飛鳥河辺行宮への移動"]=["G"];
+events.push(["655", "飛鳥板蓋宮焼失", "あすかのいたぶきのみやしょうしつ", "宮都", "斉明天皇", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["飛鳥板蓋宮焼失"]=["G"];
+events.push(["656", "後飛鳥岡本宮への移転", "のちのあすかのおかもとのみやへのいてん", "宮都", "斉明天皇", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["後飛鳥岡本宮への移転"]=["G"];
+events.push(["680", "薬師寺造営開始", "やくしじぞうえいかいし", "宗教", "天武天皇", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["薬師寺造営開始"]=["G"];
+events.push(["691", "藤原京の鎮祭", "ふじわらきょうのちんさい", "宮都", "持統天皇", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["藤原京の鎮祭"]=["G"];
+events.push(["710", "興福寺造営", "こうふくじぞうえい", "宗教", "未照合", "研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。"]);evidence["興福寺造営"]=["G"];
+palaces.push([653,653,"飛鳥河辺行宮（皇太子ら）","あすかのかわべのかりみや","所在地未照合・孝徳天皇の宮とは別"]);
+Object.assign(people,{"蘇我蝦夷":["そがのえみし","大臣","蘇我馬子の子。入鹿の父。"],"蘇我入鹿":["そがのいるか","鞍作","蘇我蝦夷の子。"],"皇極天皇":["こうぎょくてんのう","斉明天皇・宝皇女","舒明天皇の皇后。天智・天武の母。"],"舒明天皇":["じょめいてんのう","田村皇子","天智・天武の父。"],"持統天皇":["じとうてんのう","鸕野讃良皇女","天智天皇の娘。天武天皇の皇后、草壁皇子の母。"],"元明天皇":["げんめいてんのう","阿閇皇女","天智天皇の娘。草壁皇子の妃、文武・元正の母。"],"文武天皇":["もんむてんのう","軽皇子","草壁皇子・元明天皇の子。"],"元正天皇":["げんしょうてんのう","氷高皇女","草壁皇子・元明天皇の娘。"],"大友皇子":["おおとものみこ","弘文天皇","天智天皇の子。即位には異説。"],"藤原不比等":["ふじわらのふひと","史","藤原鎌足の子。律令編纂に関与。"],"推古天皇":["すいこてんのう","額田部皇女","欽明天皇の娘。敏達天皇の皇后。"],"孝徳天皇":["こうとくてんのう","軽皇子","皇極天皇の弟。文武天皇の同名皇子とは別人。"]});
+Object.assign(readings,{"蘇我蝦夷":"そがのえみし","斑鳩宮":"いかるがのみや","坂田寺":"さかたでら","百済大寺":"くだらおおでら","薬師寺":"やくしじ","興福寺":"こうふくじ","大臣":"おおおみ","大連":"おおむらじ"});
+
+sources.D[1]='https://www.nabunken.go.jp/asuka/about/';
+const additions=[
+[630,'飛鳥岡本宮への移転','あすかのおかもとのみやへのいてん','宮都','舒明天皇','飛鳥岡本宮へ移る。','G'],
+[636,'飛鳥岡本宮焼失','あすかのおかもとのみやしょうしつ','宮都','舒明天皇','火災後、田中宮へ移る。','G'],
+[645,'難波への遷都','なにわへのせんと','宮都','孝徳天皇','難波へ政治の中心を移す。','A'],
+[655,'飛鳥川原宮への移転','あすかのかわらのみやへのいてん','宮都','斉明天皇','板蓋宮の焼失後に移る。','G'],
+[672,'飛鳥浄御原宮への移転','あすかのきよみはらのみやへのいてん','宮都','大海人皇子','研究所の略年表による。','G'],
+[716,'大安寺の移転','だいあんじのいてん','宗教','未照合','研究所の略年表による。','G'],
+[718,'薬師寺・元興寺の移転','やくしじ・がんごうじのいてん','宗教','未照合','研究所の略年表による。','G']];
+for(const [y,n,r,c,p,d,ref] of additions){if(!events.some(a=>+a[0]===y&&a[1]===n)){events.push([String(y),n,r,c,p,d]);evidence[n]=[ref]}}
+Object.assign(readings,{'大安寺':'だいあんじ','元興寺':'がんごうじ','法隆寺':'ほうりゅうじ','山田寺':'やまだでら','飛鳥寺':'あすかでら','太宗':'たいそう','大明宮':'だいめいきゅう','龍門石窟':'りゅうもんせっくつ','奉先寺':'ほうせんじ','軽皇子':'かるのみこ','宝皇女':'たからのひめみこ','阿閇皇女':'あへのみこ','氷高皇女':'ひだかのおうじょ','額田部皇女':'ぬかたべのひめみこ'});
+rx=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+evidence['飛鳥寺造営開始']=['G'];
+events.sort((a,b)=>+a[0]-+b[0]||(a[1]==='崇峻天皇殺害'?-1:b[1]==='崇峻天皇殺害'?1:0));
+const palaceEvidence={'飛鳥河辺行宮（皇太子ら）':['G'],'豊浦宮':['B','C','D'],'小墾田宮':['B','C'],'飛鳥岡本宮':['B'],'田中宮':['C'],'飛鳥板蓋宮':['B','C'],'後飛鳥岡本宮':['B'],'飛鳥浄御原宮':['B'],'藤原宮':['B','D']};
+
+sources.H=['宮内庁 天皇系図（代数・系譜）','https://www.kunaicho.go.jp/about/kosei/pdf/keizu-j.pdf'];
+sources.I=['衆議院 憲法審査会資料・歴代の女性天皇（30頁）',''];
+sources.J=['古都飛鳥保存財団 飛鳥の歴史と文化','https://www.asukabito.or.jp/history.html'];
+sources.K=['名古屋刀剣博物館 飛鳥時代の年表（補助資料）','https://www.meihaku.jp/japanese-history-category/period-asuka-chronological/'];
+const generations=Object.fromEntries('武烈 継体 安閑 宣化 欽明 敏達 用明 崇峻 推古 舒明 皇極 孝徳 斉明 天智 弘文 天武 持統 文武 元明 元正'.split(' ').map((n,i)=>[n,i+25]));
+function generation(a){let n=Object.keys(generations).find(n=>a[2]===n+'天皇'||a[2].startsWith(n+'天皇（'));return n?'第'+generations[n]+'代':''}
+const politics=[ [587,626,'蘇我馬子','大臣（在任開始年未照合）','K'],[626,645,'蘇我蝦夷','大臣（終期・実態は要照合）','K'],[645,649,'蘇我倉山田石川麻呂','右大臣（在任期間未照合）',null],[645,649,'阿倍内麻呂','左大臣（在任期間未照合）',null] ];
+Object.assign(readings,{'阿倍内麻呂':'あべのうちまろ','右大臣':'うだいじん','左大臣':'さだいじん','高向玄理':'たかむこのくろまろ','南淵請安':'みなぶちのしょうあん','粟田真人':'あわたのまひと','裴世清':'はいせいせい'});
+rx=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+function political(d){return politics.filter(a=>a[0]<=d.y&&a[1]>=d.y).map(a=>'<p>'+annotate(a[2])+'：'+annotate(a[3])+refs(a[4]?[a[4]]:null,'関連事項')+'</p>').join('')||'未収録（不在を意味しない）'}
+const additionsRC=[[626,'蘇我蝦夷が大臣となる','そがのえみしがだいじんとなる','政治','蘇我蝦夷','馬子の死後の大臣就任。','K'],[628,'推古天皇崩御','すいこてんのうほうぎょ','皇位','推古天皇','翌年に舒明天皇が即位。','K']];
+for(const [y,n,r,c,p,d,ref] of additionsRC){if(!events.some(a=>+a[0]===y&&a[1]===n)){events.push([String(y),n,r,c,p,d]);evidence[n]=[ref]}}
+
+sources.L=['奈良文化財研究所 都城発掘調査部（飛鳥・藤原地区）','https://www.nabunken.go.jp/org/tojo/index.html'];
+sources.M=['奈良文化財研究所 飛鳥資料館について','https://www.nabunken.go.jp/asuka/about/'];
+palaceEvidence['藤原宮']=['L']; palaceEvidence['豊浦宮']=['M'];
+for(const a of palaces){if(a[2]==='藤原宮')a[1]=709;}
+const mapNames={'豊浦宮':'豊浦寺跡 明日香村','藤原宮':'藤原宮跡 橿原市','平城宮':'平城宮跡 奈良市','飛鳥板蓋宮':'飛鳥宮跡 明日香村','飛鳥浄御原宮':'飛鳥宮跡 明日香村','後飛鳥岡本宮':'飛鳥宮跡 明日香村','近江大津宮':'近江大津宮錦織遺跡 大津市'};
+function mapLink(a){return mapNames[a[2]]?'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapNames[a[2]])+'">関連遺跡を地図で見る（宮殿の厳密な位置を示すものではない）</a>':'';}
+// v1.0: historical review; evidence scope is intentionally explicit.
+Object.assign(sources,{
+ N:['奈良文化財研究所『紀要2017』年表 pp.72–73','https://repository.nabunken.go.jp/dspace/bitstream/11177/6408/1/AA11740015_2017_067_074.pdf#page=6'],
+ O:['小澤毅「飛鳥の宮都」宮跡研究（奈良文化財研究所）','https://repository.nabunken.go.jp/dspace/bitstream/11177/7529/1/BA86039590_2_001_021.pdf#page=2'],
+ P:['福井県文書館「福井県史年表（507〜700年）」：日本書紀等','https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/chrn01.html'],
+ Q:['福井県文書館「福井県史年表（507〜700年）」：日本書紀等','https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/chrn01.html'],
+ R:['奈良県立万葉文化館「万葉百科」草壁皇子','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=577'],
+ S:['奈良県立万葉文化館「持統天皇」','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=457'],
+ T:['奈良県立万葉文化館「万葉百科」高市皇子','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=422'],
+ U:['奈良県立万葉文化館「元明天皇」','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=299'],
+ V:['枚方市 資料（継体天皇と宮）','https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000000/367/77401.pdf#page=1'],
+ W:['古都飛鳥保存財団 年表資料','https://www.asukabito.or.jp/upload/pdf/772076646.pdf#page=2']
+});
+const checked={};
+const mark=(id,ns)=>ns.split('|').forEach(n=>(checked[n]??=[]).push(id));
+mark('A','仏教公伝（538年説）|仏教公伝（552年説）|推古天皇即位|崇峻天皇殺害|厩戸皇子の国政参画|冠位十二階|十七条憲法|遣隋使派遣|厩戸皇子死去|上宮王家の滅亡|乙巳の変|難波への遷都|白村江の戦い|有間皇子死去|藤原鎌足死去|天智天皇崩御|天武天皇即位|壬申の乱|八色の姓|持統天皇即位|藤原京遷都|文武天皇即位|大宝律令|文武天皇崩御・元明天皇即位|平城京遷都|古事記成立|日本書紀成立|藤原不比等死去|仏殿の造営|舒明天皇即位|皇極天皇即位|遣唐使出発|斉明天皇崩御|天武天皇崩御|播磨国風土記|飛鳥浄御原令');
+mark('N','飛鳥寺造営開始|坂田寺造営|遣唐使派遣|山田寺造営開始|改新の詔|庚午年籍|律令編纂の命令|飛鳥浄御原令|和同開珎|平城京遷都|古事記成立|日本書紀成立');
+mark('P','乙巳の変');mark('Q','乙巳の変');mark('W','蘇我倉山田石川麻呂死去');
+function add(y,n,r,c,p,d,ids){events.push([String(y),n,r,c,p,d]);checked[n]=ids;}
+add(645,'改新政府の人事','かいしんせいふのじんじ','政治','孝徳天皇・中大兄皇子・阿倍内麻呂・蘇我倉山田石川麻呂・中臣鎌足・高向玄理・僧旻','中大兄皇子が皇太子、阿倍内麻呂が左大臣、蘇我倉山田石川麻呂が右大臣、中臣鎌足が内臣、高向玄理・僧旻が国博士とされる。',['P','Q']);
+add(649,'阿倍内麻呂死去','あべのうちまろしきょ','政治','阿倍内麻呂','左大臣の死去。',['W']);
+add(681,'草壁皇子立太子','くさかべのみこりったいし','皇位','草壁皇子・天武天皇','『日本書紀』に皇太子とされたことが記される。',['R']);
+add(689,'草壁皇子死去','くさかべのみこしきょ','皇位','草壁皇子','即位せず死去。',['R','N']);
+add(697,'軽皇子立太子','かるのみこりったいし','皇位','軽皇子・持統天皇','同年、文武天皇として即位。',['S']);
+add(690,'庚寅年籍','こういんねんじゃく','制度','持統天皇','戸籍を作る。',['S']);
+add(690,'高市皇子が太政大臣','たけちのみこがだいじょうだいじん','政治','高市皇子・持統天皇','持統朝の政治を担う。',['T']);
+add(708,'平城京への遷都決定','へいじょうきょうへのせんとけってい','宮都','元明天皇','実際の遷都は710年。',['N']);
+for(const e of events){if(e[1]==='仏教公伝（538年説）'){e[4]='百済・倭の王権（欽明朝とする説）';e[5]='538年説と552年説があり、古代の在位紀年の違いにも注意。';}if(e[1]==='和同開珎'){e[2]='わどうかいちん／わどうかいほう';e[5]='和銅元年に発行。名称の読みには複数の説がある。';}}
+events.sort((a,b)=>+a[0]-+b[0]);
+// Do not imply that archaeology proves occupancy in every intervening year.
+for(const a of palaces){if(a[2]==='豊浦宮')a[1]=603;if(a[2]==='藤原宮')a[1]=710;}
+palaces.push([507,511,'樟葉宮','くずはのみや','大阪府枚方市周辺（伝承地）'],[511,518,'筒城宮','つつきのみや','京都府京田辺市周辺（伝承地）'],[518,526,'弟国宮','おとくにのみや','京都府長岡京市周辺（推定）'],[526,531,'磐余玉穂宮','いわれのたまほのみや','奈良県桜井市周辺（推定）']);
+for(const a of palaces)if(['樟葉宮','筒城宮','弟国宮','磐余玉穂宮'].includes(a[2]))palaceEvidence[a[2]]=['V'];
+for(const n of ['豊浦宮','小墾田宮','飛鳥岡本宮','飛鳥板蓋宮','後飛鳥岡本宮','飛鳥浄御原宮','藤原宮'])palaceEvidence[n]=['O'];
+palaceEvidence['平城宮']=['N'];palaceEvidence['近江大津宮']=['A'];
+Object.assign(people,{
+ '草壁皇子':['くさかべのみこ／くさかべのおうじ','日並知皇子','天武・持統の子。681年立太子、689年死去。元明との間に文武・元正ら。'],
+ '高市皇子':['たけちのみこ／たけちのおうじ','高市親王','天武の子。壬申の乱で活躍し、持統朝の政治を担う。'],
+ '阿倍内麻呂':['あべのうちまろ','阿倍倉梯麻呂','645年に左大臣。649年死去。'],
+ '蘇我倉山田石川麻呂':['そがのくらやまだのいしかわまろ','蘇我石川麻呂','645年に右大臣。649年死去。'],
+ '高向玄理':['たかむこのくろまろ／たかむこのげんり','高向黒麻呂','遣隋留学生、645年に国博士。'],
+ '僧旻':['そうみん／みん','旻','645年に国博士。'],
+ '物部守屋':['もののべのもりや','大連','587年、蘇我馬子らとの争いで敗死。'],
+ '小野妹子':['おののいもこ','蘇因高（隋側の表記）','607年に隋へ派遣された使節。'],
+ '山背大兄王':['やましろのおおえのおう／やましろのおおえのみこ','上宮王家','厩戸皇子の子。643年に死去。'],
+ '太安万侶':['おおのやすまろ','太安麻呂','古事記を編纂し712年に献上した。'],
+ '有間皇子':['ありまのみこ／ありまのおうじ','孝徳天皇の皇子','658年に処刑。'],
+ '天智天皇':['てんじてんのう／てんちてんのう','中大兄皇子','舒明・皇極の子。近江へ遷都し668年即位。'],
+ '天武天皇':['てんむてんのう','大海人皇子','壬申の乱を経て即位。'],
+ '斉明天皇':['さいめいてんのう','皇極天皇・宝皇女','皇極天皇が再び即位（重祚）。']
+});
+const personRefs={'草壁皇子':['R','N','H'],'持統天皇':['S','N','H'],'元明天皇':['U','H'],'高市皇子':['T','H'],'阿倍内麻呂':['P','Q','W'],'蘇我倉山田石川麻呂':['P','Q','W'],'高向玄理':['P','Q'],'僧旻':['P','Q'],'天智天皇':['A','N','H'],'天武天皇':['A','N','H'],'中臣鎌足':['P','Q','N'],'推古天皇':['N','H'],'文武天皇':['H','S'],'元正天皇':['H','R'],'皇極天皇':['H'],'斉明天皇':['H'],'舒明天皇':['H'],'大友皇子':['H'],'厩戸皇子':['N'],'物部守屋':['N'],'蘇我馬子':['N'],'藤原不比等':['N'],'有間皇子':['A'],'山背大兄王':['A','N']};
+Object.assign(readings,{'阿閇皇女':'あべのみこ','鸕野讃良皇女':'うののさららのひめみこ','大化改新':'たいかのかいしん','称制':'しょうせい','立太子':'りったいし','太政大臣':'だいじょうだいじん','内臣':'ないしん','国博士':'くにのはかせ','筑紫国造':'つくしのくにのみやつこ','蝦夷':'えみし','冊封':'さくほう','貞観':'じょうがん','高市皇子':'たけちのみこ','僧旻':'そうみん','大友皇子':'おおとものみこ','庚寅年籍':'こういんねんじゃく','庚午年籍':'こうごねんじゃく','上宮王家':'じょうぐうおうけ','飛鳥':'あすか'});
+for(const [n,a] of Object.entries(people))readings[n]=a[0].split('／')[0];
+for(const a of palaces)readings[a[2]]=a[3];
+for(const a of rulers)if(a[2].startsWith('鸕野'))a[3]='うののさららのひめみこ';
+rx=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+// Additional targeted rechecks against published chronology and official site.
+Object.assign(sources,{
+ X:['福井県文書館「福井県史年表（507〜700年）」：日本書紀等','https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/chrn01.html'],
+ Y:['太宰府市「水城跡」','https://www.city.dazaifu.lg.jp/site/kanko/11428.html'],
+ Z:['福井県文書館「福井県史年表（507〜700年）」：日本書紀等','https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/chrn01.html'],
+ AA:['関西大学なにわ大阪研究センター「蘇我本宗家の本拠地と甘樫岡家」','https://www.kansai-u.ac.jp/naniwa-osaka/publication/pdf/2024naniwa.pdf#page=35'],
+ AB:['國學院大學 古典文化学事業「蘇我臣」','https://kojiki.kokugakuin.ac.jp/en/ujizoku/soganoomi/']
+});
+mark('F','磐井の乱|丁未の乱|阿倍比羅夫の遠征|近江遷都|飛鳥浄御原宮への移転');
+mark('G','斑鳩宮造営|小墾田宮への移転|法隆寺造営開始|飛鳥岡本宮への移転|田中宮への移転|飛鳥岡本宮焼失|百済大寺造営開始|百済宮への移転|飛鳥板蓋宮への移転|飛鳥河辺行宮への移動|飛鳥板蓋宮焼失|飛鳥川原宮への移転|後飛鳥岡本宮への移転|近江遷都|飛鳥浄御原宮への移転|薬師寺造営開始|藤原京の鎮祭|興福寺造営|大安寺の移転|薬師寺・元興寺の移転');
+mark('C','飛鳥寺完成|飛鳥大仏の造像|近江遷都|天智天皇即位|舒明天皇崩御|孝徳天皇崩御');
+mark('E','蘇我馬子死去|推古天皇崩御');mark('AA','蘇我馬子死去');mark('AB','蘇我蝦夷が大臣となる');mark('X','遣隋使|遣隋使帰国');mark('Y','水城築造');mark('Z','白雉改元|孝徳天皇崩御');
+for(const a of events)if(a[1]==='蘇我蝦夷が大臣となる')a[5]='父・馬子の死後に大臣を継ぐ。626年は父の没年を基にした整理。';
+for(const a of events)if(a[1]==='薬師寺造営開始'){a[1]='薬師寺建立の発願';a[2]='やくしじこんりゅうのほつがん';a[5]='天武天皇が皇后の病気平癒を願って建立を発願。';checked[a[1]]=['G','C'];}
+for(const a of events)if(a[1]==='遣隋使帰国')a[4]='小野妹子・裴世清';
+personRefs['蘇我馬子']=['N','AA'];personRefs['蘇我蝦夷']=['AB'];
+const reviewedPalaces=new Set(['豊浦宮','小墾田宮','飛鳥岡本宮','飛鳥板蓋宮','後飛鳥岡本宮','飛鳥浄御原宮','藤原宮','平城宮','近江大津宮','樟葉宮','筒城宮','弟国宮','磐余玉穂宮','田中宮','飛鳥河辺行宮（皇太子ら）']);
+for(const a of palaces)if(a[2]==='飛鳥板蓋宮・飛鳥川原宮')palaceEvidence[a[2]]=['G'];
+for(const a of palaces)if(a[2]==='百済宮')palaceEvidence[a[2]]=['G'];
+for(const a of palaces)if(a[2]==='難波（長柄豊碕宮は651年完成）'){a[2]='難波宮（長柄豊碕宮）';a[3]='なにわのみや・ながらのとよさきのみや';a[4]='大阪府大阪市（645年遷都、宮殿完成年は資料差あり）';palaceEvidence[a[2]]=['A','G'];}
+sources.AC=['専修大学公開資料『日本書紀』巻25 大化3年是歳条',''];
+sources.AD=['福井県文書館「福井県史年表（507〜700年）」：日本書紀等','https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/chrn01.html'];
+mark('AC','七色十三階の冠位');mark('AD','七色十三階の冠位');
+// 2026-12-09: source-specific review of early palaces, succession and age.
+Object.assign(sources,{
+ AE:['奈良文化財研究所「付録：時代区分－西暦対応表」','https://repository.nabunken.go.jp/dspace/bitstream/11177/9923/1/BC13347279_029_031.pdf#page=1'],
+ AF:['奈良文化財研究所「宮都」表1・表2（宮と歴代遷都）','https://repository.nabunken.go.jp/dspace/bitstream/11177/8272/1/BA62154222_2_116_126.pdf#page=3'],
+ AG:['奈良文化財研究所「平城宮東院地区関係年表」','https://repository.nabunken.go.jp/dspace/bitstream/11177/7624/1/BA64069816_15_1_220_221.pdf#page=1'],
+ AH:['國學院大學 古事記宮都DB「長谷之列木宮」','https://kojiki.kokugakuin.ac.jp/kyuto/hatsusenonamikinomiya/'],
+ AI:['國學院大學 古事記宮都DB「勾之金箸宮」','https://kojiki.kokugakuin.ac.jp/kyuto/magarinokanahashinomiya/'],
+ AJ:['國學院大學 古事記宮都DB「檜坰之廬入野宮」','https://kojiki.kokugakuin.ac.jp/kyuto/hinokumanoiorinomiya/'],
+ AK:['桜井市「宮跡めぐり」伝承地一覧','https://www.city.sakurai.lg.jp/sosiki/machidukuribu/kankouka/kankoujigyou/miyaatomeburi/index.html'],
+ AL:['桜井市「訳語田幸玉宮伝承地」A20','https://www.city.sakurai.lg.jp/material/files/group/6/A20-1.pdf#page=1'],
+ AM:['奈良県「少年期から青年期を過ごした上之宮遺跡」','https://www.pref.nara.lg.jp/narakikimanyo/2882.html'],
+ AN:['國學院大學 古事記宮都DB「倉椅柴垣宮」','https://kojiki.kokugakuin.ac.jp/kyuto/kurahashinoshibakakinomiya/'],
+ AO:['千田稔「都城の死と再生」遷都・遷宮について','https://nichibun.repo.nii.ac.jp/record/2923/files/kosh_021__371__365_384__371_390.pdf#page=8'],
+ AP:['ウィーン大学 Kamigraphie 天皇一覧（生没年資料・採用紀年に注意）','https://religion-in-japan.univie.ac.at/Kamigraphie/Tenn%C5%8D'],
+ AQ:['奈良県観光[公式サイト] あをによし なら旅ネット「中大兄皇子」','https://yamatoji.nara-kankou.or.jp/artifact/0000000085'],
+ AR:['奈良県「ぶらり日本書紀」','https://www.pref.nara.lg.jp/n002/58134.html'],
+ AS:['國學院大學 古事記宮都DB「長谷之列木宮」','https://kojiki.kokugakuin.ac.jp/kyuto/hatsusenonamikinomiya/'],
+ AT:['國學院大學 古事記宮都DB「檜坰之廬入野宮」','https://kojiki.kokugakuin.ac.jp/kyuto/hinokumanoiorinomiya/'],
+ AU:['桜井市「磯城嶋金刺宮伝承地」','https://www.city.sakurai.lg.jp/sosiki/machidukuribu/kankouka/kankoujigyou/miyaatomeburi/5429.html'],
+ AV:['桜井市「磐余の邑・磐余の諸宮伝承地」','https://www.city.sakurai.lg.jp/sosiki/machidukuribu/kankouka/kankoujigyou/miyaatomeburi/5435.html']
+});
+const newPalaces=[
+ [500,506,'泊瀬列城宮','はつせのなみきのみや','奈良県桜井市周辺（伝承地）',['AF','AH','AS'],'はつせのみなきのみや（AS）／古事記：長谷之列木宮（AH）'],
+ [534,535,'勾金橋宮','まがりのかなはしのみや','奈良県橿原市（金橋神社周辺・伝承地）',['AF','AI'],'古事記：勾之金箸宮'],
+ [535,539,'檜隈廬入野宮','ひのくまのいおりののみや','奈良県明日香村檜前（於美阿志神社付近・伝承地）',['AF','AJ','AT'],'古事記：檜坰之廬入野宮（ひのくまのいほりのみや／ひのくまのいおりのみや）'],
+ [539,571,'磯城嶋金刺宮','しきしまのかなさしのみや','奈良県桜井市周辺（伝承地）',['AF','AK','AU'],'古事記：師木嶋大宮'],
+ [572,575,'百済大井宮','くだらのおおいのみや','所在地未確定（伝承・推定）',['AO'],''],
+ [575,585,'訳語田幸玉宮','おさだのさきたまのみや','奈良県桜井市戒重周辺（比定地）',['AF','AK','AL'],'古事記：他田宮（おさだのみや）'],
+ [585,587,'磐余池辺双槻宮','いわれのいけのべのなみつきのみや','奈良県桜井市周辺（複数の比定地）',['AF','AM','AV'],'いわれのいけのへのなみつきのみや（AV）／古事記：池辺宮']
+];
+const palaceVariants={};
+for(const a of newPalaces){palaces.push(a.slice(0,5));palaceEvidence[a[2]]=a[5];if(a[6])palaceVariants[a[2]]=a[6];}
+palaceEvidence['倉梯柴垣宮']=['AF','AN'];palaceVariants['倉梯柴垣宮']='くらはしのしばかきのみや（AN）／古事記：倉椅柴垣宮';
+palaces.find(a=>a[2]==='倉梯柴垣宮')[4]='奈良県桜井市倉橋周辺（伝承地未詳）';
+sources.AW=['国際日本文化研究センター 古事類苑「皇都鄙」','https://ys.nichibun.ac.jp/kojiruien/index.php?cmd=read&p=2&page=%E5%9C%B0%E9%83%A8%2F%E7%9A%87%E9%83%BD%E9%84%99%E4%BD%B5%E5%85%A5'];palaceVariants['平城宮']='へいじょうきゅう（現代の遺跡名）／史料の平城は「なら」とも読む（AW）';palaceEvidence['平城宮']=['N','AW'];
+Object.assign(readings,{'首皇子':'おびとのみこ','聖武天皇':'しょうむてんのう','大伴金村':'おおとものかなむら','男大迹王':'おおどのおおきみ','任那':'みまな','五経博士':'ごきょうはかせ','聖明王':'せいめいおう','厩戸皇子':'うまやどのみこ','百済大井宮':'くだらのおおいのみや','称制':'しょうせい','倉梯柴垣宮':'くらはしのしばがきのみや','立太子':'りったいし'});
+for(const a of newPalaces)readings[a[2]]=a[3];
+rx=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+Object.assign(people,{'首皇子':['おびとのみこ／おびとのおうじ','聖武天皇','文武天皇の子。714年立太子、724年即位。'],'大伴金村':['おおとものかなむら','大連','継体天皇の擁立に関与し、540年に失脚したとされる。']});
+personRefs['首皇子']=['AG','AR','H'];personRefs['大伴金村']=['AE'];
+add(507,'継体天皇即位','けいたいてんのうそくい','皇位','大伴金村・男大迹王','大伴金村らによる擁立。古代の紀年には諸説がある。',['AE']);
+add(512,'任那四県の割譲','みまなよんけんのかつじょう','外交','大伴金村・百済','日本書紀の記載。任那の実態や外交関係の解釈には議論がある。',['AE']);
+add(513,'五経博士の来倭','ごきょうはかせのらいわ','文化','百済','百済から儒教経典に詳しい博士が渡来したとされる。',['AE']);
+add(531,'継体天皇崩御','けいたいてんのうほうぎょ','皇位','継体天皇','日本書紀系の531年説。没年・継承過程には異説がある。',['AE']);
+add(534,'安閑天皇即位','あんかんてんのうそくい','皇位','安閑天皇','日本書紀の紀年による。',['AE']);
+add(540,'大伴金村失脚','おおとものかなむらしっきゃく','政治','大伴金村・欽明天皇','大伴金村が政治の中枢から退いた。',['AE']);
+add(572,'敏達天皇即位','びだつてんのうそくい','皇位','敏達天皇','日本書紀の紀年による。',['AE']);
+add(714,'首皇子立太子','おびとのみこりったいし','皇位','首皇子・元明天皇','和銅7年6月、首皇子（後の聖武天皇）が皇太子となった。',['BC','BQ']);
+add(719,'首皇子の政務参画','おびとのみこのせいむさんかく','政治','首皇子・元正天皇','養老3年6月、政務への参画が記録される。',['AR']);
+for(const e of events){if(e[1]==='仏教公伝（538年説）'){e[4]='百済・聖明王／倭の王権';e[5]='上宮聖徳法王帝説・元興寺縁起に基づく538年説。欽明朝とする伝承と日本書紀系の宣化朝紀年の違いに注意。';checked[e[1]]=['AE','A'];}}
+const birthRefs={'推古天皇':['N'],'舒明天皇':['AP'],'皇極天皇':['AP'],'孝徳天皇':['AP'],'斉明天皇':['AP'],'天智天皇':['N'],'中大兄皇子（称制）':['N'],'弘文天皇（即位に異説）':['AP'],'天武天皇':['N','AP'],'持統天皇':['N'],'鸕野讃良皇女（称制）':['N'],'文武天皇':['AP'],'元明天皇':['AP'],'元正天皇':['AP']};
+const earlyBirthRefs={'継体天皇':['AP'],'安閑天皇':['AP'],'宣化天皇':['AP'],'欽明天皇':['AP'],'敏達天皇':['AP'],'用明天皇':['AP']};
+const birth={'継体天皇':450,'安閑天皇':466,'宣化天皇':467,'欽明天皇':509,'敏達天皇':538,'用明天皇':540,'推古天皇':554,'舒明天皇':593,'皇極天皇':594,'孝徳天皇':596,'斉明天皇':594,'天智天皇':626,'中大兄皇子（称制）':626,'弘文天皇（即位に異説）':648,'持統天皇':645,'鸕野讃良皇女（称制）':645,'文武天皇':683,'元明天皇':661,'元正天皇':680};
+const confirmedBirth=new Set(Object.keys(birth));
+const historicalBirthNote=a=>a[2]==='天武天皇'?'生年に諸説（631年頃・622年説など）':a[2] in earlyBirthRefs?'伝承・推定生年（資料の一例）':'生年（西暦差による年齢）';
+const heirInfo=y=>y>=593&&y<=622?['厩戸皇子','日本書紀の立太子記事。制度・没年に諸説',['BA','N','DM']]:y>=645&&y<=654?['中大兄皇子','日本書紀の645・654年の皇太子記事。全期間の制度上の地位は不詳',['BA','P','Q','DK']]:y>=655&&y<=660?['中大兄皇子','皇太子とされる（在任全期間の制度上の地位は不詳）',['AQ','BE','DO']]:y===661?['中大兄皇子','皇太子から称制へ（年内）',['BA','BE']]:y>=679&&y<=680?['草壁皇子','後継候補とする解釈（立太子は681年説）',['R','DO']]:y>=681&&y<=689?['草壁皇子',y===689?'年内死去':'立太子（681年説、683年説も）',['R','DO']]:y===697?['軽皇子','年内立太子・即位（文武天皇）',['BD']]:y>=714?['首皇子','立太子（714年）',['BC','BQ']]:['未確認','史料上の不在を意味しない（本表で未確認）',[]];
+const officials=[
+ [587,626,'蘇我馬子','大臣（在任開始年未確定）',['AA']],
+ [626,645,'蘇我蝦夷','大臣（在任期は参考）',['AB']],
+ [645,649,'阿倍内麻呂','左大臣',['P','Q','W']],
+ [645,649,'蘇我倉山田石川麻呂','右大臣',['P','Q','W']],
+ [645,645,'中臣鎌足','内臣（任命年）',['P','Q']],
+ [645,645,'高向玄理・僧旻','国博士（任命年）',['P','Q']],
+ [690,696,'高市皇子','太政大臣（690年就任）',['T']]
+];
+const showRef=(ids,scope)=>ids?.length?'<div class="refs"><strong>出典・参照（'+scope+'）</strong>'+ids.map(id=>'<div>'+sourceLink(id)+'</div>').join('')+'</div>':'<small class="unverified">個別出典未照合</small>';
+const sourceBadge=(ids,verified)=>ids?.length?'<small class="'+(verified?'verified':'unverified')+'">'+(verified?'概要照合 ':'参照候補 ')+ids.map(x=>'['+x+']').join('')+'</small>':'<small class="unverified">個別出典未照合</small>';
+const eventRefs=a=>checked[a[1]]||[];
+const pRef=a=>palaceEvidence[a[2]]||[];
+const palaceReading=a=>palaceVariants[a[2]]?'<span class=reading-note>別表記・別読み：'+palaceVariants[a[2]]+'</span>':'';
+const group= a=>a[2].startsWith('中大兄')||a[2].startsWith('鸕野')?'称制':generation(a);
+const rulerText=a=>rub(a[2],a[3])+(a[2]==='斉明天皇'?' <small>皇極の重祚</small>':'');
+const rulerAge=(a,y)=>a[2]==='天武天皇'?'・生年諸説':confirmedBirth.has(a[2])?'・'+(a[2] in earlyBirthRefs?'伝':'')+(y-birth[a[2]])+'歳相当':'';
+const rulerYear=(a,y)=>a[2]==='推古天皇'?(y===592?'即位（年内）':'推古'+(y-592)+'年［BA］'):a[2]==='中大兄皇子（称制）'?'称制中（668年即位）':a[2]==='鸕野讃良皇女（称制）'?'称制中（690年即位）':a[0]===500?(y-499+1)+'年目（499年説）':y===a[0]?'初年・年内':(y-a[0]+1)+'年目（西暦差）';
+const eraName=y=>era(y);
+const reignUncertain=y=>y===532||y===533?'継体没後の王位継承には紀年・並立説などの異説あり（BO）。':y===535||y===536?'安閑・宣化の交代は暦法・紀年によって表記が異なる（BO・BV）。':'';
+events.sort((a,b)=>Number(a[0])-Number(b[0]));
+palaces.sort((a,b)=>a[0]-b[0]);
+
+// v1.0.1-rc2 — evidence and presentation corrections (2026-12-15)
+const legacyUnavailable=new Set(['C','E','W','AG','AW']);
+const recoveredBySearch=new Set(['AO','BH','BM','BN','BP','BS','BX']);
+sources.G=['奈良国立文化財研究所『概要1983』飛鳥藤原京・平城京関係略年表 p.16','https://repository.nabunken.go.jp/dspace/bitstream/11177/4044/1/AA12272648_1983_016.pdf#page=1'];
+sources.N[0]='奈良文化財研究所『概要2017』関連年表 pp.72–73';
+sources.O[0]='小澤毅「7世紀の日本の都城と百済・新羅」飛鳥・近江の諸宮';
+Object.assign(sources,{
+ BA:['福井県文書館「福井県史年表（507〜700年）」：日本書紀等','https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/chrn01.html'],
+ BB:['奈良県「法隆寺（若草伽藍跡・西院・東院）」：史料と発掘','https://www.pref.nara.lg.jp/ikasu-nara/bunkashigen/main00055.html'],
+ BC:['奈良県立万葉文化館「聖武天皇」：続日本紀等','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=361'],
+ BD:['奈良県立万葉文化館「文武天皇」：続日本紀等','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=673'],
+ BE:['奈良県立万葉文化館「天智天皇」：日本書紀等','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=488'],
+ BF:['奈良県立万葉文化館「皇極・斉明天皇」：日本書紀等','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=316'],
+ BG:['奈良県立万葉文化館「飛鳥寺」：造営・飛鳥大仏','https://manyo-hyakka.pref.nara.jp/db/detailLink?cls=db_yougo3&pkey=4'],
+ BH:['日本交通公社「飛鳥寺」：606年・609年の記述','https://tabi.jtb.or.jp/res/290005-'],
+ BI:['奈良県「特別史跡 山田寺跡」：史料と考古学','https://www.pref.nara.lg.jp/ikasu-nara/bunkashigen/main10543.html'],
+ BJ:['國學院大學 古典文化学事業「阿倍臣」','https://kojiki.kokugakuin.ac.jp/ujizoku/ahenoomi/'],
+ BK:['福岡県観光公式「朝倉橘広庭宮跡」：伝承地','https://www.crossroadfukuoka.jp/spot/12794'],
+ BL:['奈良県「薬師寺（奈良市）」','https://www.pref.nara.lg.jp/ikasu-nara/bunken/yakushiji/index.html'],
+ BM:['興福寺「興福寺の歴史」：寺院年表','https://www.kohfukuji.com/about/history/'],
+ BN:['兵庫県立美術館・兵庫文学館「播磨国風土記」','https://www.artm.pref.hyogo.jp/bungaku/jousetsu/bungakumap/koten/k79/'],
+ BO:['福井県文書館『福井県史』継体天皇の崩年','https://www.library-archives.pref.fukui.lg.jp/fukui/07/kenshi/T1/2a3-01-02-04-01.htm'],
+ BP:['大阪市文化財協会『難波宮址の研究 第7』p.61（前期難波宮）','https://sitereports.nabunken.go.jp/files/attach/67/67356/66127_1_%E9%9B%A3%E6%B3%A2%E5%AE%AE%E5%9D%80%E3%81%AE%E7%A0%94%E7%A9%B67.pdf#page=61'],
+ BQ:['奈良県立図書情報館「聖武天皇」展示図録 p.1','https://www.library.pref.nara.jp/sites/default/files/2024-11/zuroku_shomu.pdf#page=3'],
+ BR:['奈良県観光[公式サイト] あをによし なら旅ネット「阿倍倉梯麻呂」','https://yamatoji.nara-kankou.or.jp/artifact/0000000004'],
+ BS:['國立歴史民俗博物館 仁藤敦史「外交拠点としての難波と筑紫」','https://rekihaku.repo.nii.ac.jp/record/2286/files/kenkyuhokoku_200_02.pdf#page=5'],
+ BT:['大阪検定 客員研究員報告（五経博士・513年）','https://www.osaka-kentei.jp/pdf/report/osk_houkoku2021/rpt_03.pdf#page=2'],
+ BU:['奈良県「飛鳥寺跡」：史料・発掘調査','https://www.pref.nara.lg.jp/ikasu-nara/bunkashigen/main10649.html']
+});
+const updateEvent=(n,fields,ids)=>{const a=events.find(e=>e[1]===n);if(!a)throw Error(n);Object.entries(fields).forEach(([i,v])=>a[+i]=v);if(ids){delete checked[n];checked[a[1]]=ids;}};
+updateEvent('継体天皇即位',{4:'大伴金村・男大迹王'},['BA','V','BO']);
+updateEvent('任那四県の割譲',{},['BA']);
+updateEvent('五経博士の来倭',{5:'『日本書紀』の記載に基づく。五経の学者が百済から派遣されたとされる。'},['BT']);
+updateEvent('磐井の乱',{5:'『日本書紀』によると527年に始まり、528年に鎮圧された。'},['BA']);
+updateEvent('継体天皇崩御',{5:'『日本書紀』本文の531年説。527年・534年説もあり、継承過程は確定しない。'},['BO']);
+updateEvent('安閑天皇即位',{1:'安閑天皇の治世元年（紀年）',2:'あんかんてんのうのちせいがんねん',5:'『日本書紀』の安閑元年を534年に置く整理。即位年・継体没年には異説がある。'},['BO','AE']);
+updateEvent('丁未の乱',{4:'蘇我馬子・物部守屋・厩戸皇子（伝承）'},['BA']);
+updateEvent('飛鳥寺造営開始',{},['G','BG','BU']);
+updateEvent('飛鳥寺完成',{},['BG','BU']);
+updateEvent('遣隋使',{},['BA']);
+updateEvent('遣隋使帰国',{},['BA']);
+updateEvent('飛鳥大仏の造像',{1:'飛鳥大仏の造像（606年説）',5:'606年安置とする記述がある一方、609年完成説もある。完成時点を単一の年と断定しない。'},['BH','BG']);
+updateEvent('法隆寺造営開始',{1:'法隆寺の創建（607年説）',2:'ほうりゅうじのそうけん',5:'薬師如来像光背銘などに基づく創建年の一説。建立の正確な時期は未確定。'},['BB','G']);
+updateEvent('山田寺造営開始',{5:'奈良県の遺跡解説では、蘇我倉山田石川麻呂が641年に造営開始。'},['BI','G']);
+updateEvent('蘇我倉山田石川麻呂死去',{2:'そがのくらやまだのいしかわまろしきょ',5:'右大臣。謀反の嫌疑を受け山田寺で自害したと伝わる。'},['BI','BS']);
+updateEvent('阿倍内麻呂死去',{2:'あべのうちまろしきょ'},['BR','BJ','BS']);
+updateEvent('改新政府の人事',{},['BA','P','Q']);
+updateEvent('改新の詔',{},['BA','P','Q','N']);
+updateEvent('阿倍比羅夫の遠征',{},['BA','BJ']);
+updateEvent('斉明天皇崩御',{5:'朝倉宮で崩御。中大兄皇子が称制する。'},['BF','BE','BA','BK']);
+updateEvent('薬師寺建立の発願',{},['BA','BL','G']);
+updateEvent('草壁皇子立太子',{},['R']);
+updateEvent('軽皇子立太子',{},['BD']);
+updateEvent('首皇子立太子',{},['BC','BQ']);
+updateEvent('首皇子の政務参画',{},['BC']);
+updateEvent('興福寺造営',{4:'藤原不比等',5:'平城遷都に伴い、厩坂寺を平城京へ移して興福寺と称したと寺院年表に記される。'},['BM','G']);
+updateEvent('播磨国風土記',{1:'播磨国風土記の成立（714年説）',2:'はりまのくにふどきのせいりつ',4:'編者未詳',5:'財団年表の714年説。兵庫文学館は和銅年間以降715年までの成立とする。'},['BN','A']);
+updateEvent('庚寅年籍',{},['BA','S']);
+updateEvent('高市皇子が太政大臣',{},['T']);
+updateEvent('和同開珎',{5:'708年に発行。別読がある。読みの根拠の逐条照合は保留。'},['N','K']);
+updateEvent('天智天皇崩御',{5:'天智10年の年次（671年）に置く。旧暦年末の記事は西暦の日付換算で翌年になる場合がある。'},['BA','BE','N']);
+updateEvent('遣唐使派遣',{4:'犬上御田鍬・薬師恵日'},['BA','N']);
+updateEvent('平城京への遷都決定',{},['N']);
+updateEvent('天武天皇即位',{},['N','BA']);
+updateEvent('持統天皇即位',{},['BA','S']);
+updateEvent('藤原京遷都',{},['BA','O','G']);
+updateEvent('文武天皇即位',{},['BA','BD']);
+updateEvent('仏教公伝（552年説）',{},['BA','A']);
+updateEvent('厩戸皇子の国政参画',{},['BA','N']);
+updateEvent('小墾田宮への移転',{},['G','N','O']);
+updateEvent('飛鳥河辺行宮への移動',{4:'中大兄皇子・皇極（前天皇）ら',5:'一行が飛鳥に移る。孝徳天皇の難波宮とは区別する。'},['G','BE']);
+updateEvent('飛鳥岡本宮焼失',{},['G','O']);
+updateEvent('飛鳥板蓋宮焼失',{},['G','BF']);
+updateEvent('飛鳥川原宮への移転',{},['G','BF']);
+updateEvent('後飛鳥岡本宮への移転',{},['G','BF']);
+updateEvent('近江遷都',{},['BA','O','G']);
+updateEvent('藤原鎌足死去',{5:'天智天皇より藤原姓を授けられた翌日に死去したとされる。'},['BA','BE','N']);
+add(645,'孝徳天皇即位・大化改元','こうとくてんのうそくい・たいかかいげん','皇位','皇極天皇・孝徳天皇','皇極天皇の譲位を受けて即位。同年に大化の元号が始まる。',['BA','BF']);
+add(655,'斉明天皇重祚','さいめいてんのうちょうそ','皇位','斉明天皇（皇極天皇）','皇極天皇が再び即位し、斉明天皇となる。',['BF','H']);
+add(670,'法隆寺焼失（日本書紀）','ほうりゅうじしょうしつ','宗教','天智天皇の時代','『日本書紀』の記事。若草伽藍跡の発掘研究から、初期伽藍とは別に再建されたと考えられる。',['BB']);
+add(671,'大友皇子が太政大臣','おおとものみこがだいじょうだいじん','政治','大友皇子・天智天皇','太政大臣就任。皇太子・即位の確証とは別の記録。',['BE']);
+add(715,'元明天皇譲位・元正天皇即位','げんめいてんのうじょうい・げんしょうてんのうそくい','皇位','元明天皇・元正天皇','首皇子の立太子翌年、元明天皇の娘の元正天皇が即位。',['BQ','H']);
+mark('BA','冠位十二階|十七条憲法|乙巳の変|難波への遷都|白村江の戦い|水城築造|庚午年籍|壬申の乱|律令編纂の命令|八色の姓|天武天皇崩御|飛鳥浄御原令');
+mark('N','厩戸皇子死去|推古天皇崩御|蘇我馬子死去|天智天皇崩御|藤原不比等死去|山田寺造営開始');
+mark('BF','皇極天皇即位|有間皇子死去|上宮王家の滅亡');
+for(const a of events){
+ checked[a[1]]=[...new Set((checked[a[1]]||[]).filter(x=>!legacyUnavailable.has(x)))];
+ if(a[5].includes('研究所の略年表に基づく。詳細・読み・関係者には未照合の情報を含む。'))a[5]='奈良国立文化財研究所の略年表に基づく。詳細・読み・関係者の全項目は未校訂。';
+}
+for(const [n,ids] of Object.entries(personRefs))personRefs[n]=[...new Set(ids.filter(x=>!legacyUnavailable.has(x)))];
+Object.assign(personRefs,{'中大兄皇子':['AQ','BE'],'大海人皇子':['BA','H','N'],'蘇我入鹿':['N','BA','BF'],'孝徳天皇':['BF','BA','H'],'首皇子':['BC','BQ'],'大伴金村':['BA','V','BO'],'太安万侶':['A','N'],'小野妹子':['BA'],'阿倍内麻呂':['BR','BJ','BS'],'蘇我倉山田石川麻呂':['BI','BS'],'高向玄理':['BA','P','Q'],'僧旻':['BA','N'],'天智天皇':['BE','N','H'],'皇極天皇':['BF','H'],'斉明天皇':['BF','H'],'文武天皇':['BD','H'],'元正天皇':['BQ','H']});
+people['首皇子'][2]='文武天皇の子、母は藤原宮子。714年立太子、719年政務参画、724年即位。';
+people['中大兄皇子'][1]='天智天皇・葛城皇子';
+people['高市皇子'][2]='天武天皇の子。持統朝の太政大臣（690〜696年）。皇太子と断定しない。';
+people['大海人皇子'][2]='天智天皇の同母弟。壬申の乱を経て673年即位。';
+people['阿倍内麻呂'][0]='あべのうちまろ／あべのうちのまろ';
+people['蘇我倉山田石川麻呂'][0]='そがのくらやまだのいしかわまろ／そがのくらやまだいしかわまろ';
+people['勾金橋宮']&&delete people['勾金橋宮'];
+const p=(n)=>palaces.find(a=>a[2]===n);
+p('磯城嶋金刺宮')[0]=540; // 千田稔の『日本書紀』整理：539年即位、540年遷宮
+p('豊浦宮')[4]='奈良県明日香村（伝承地・比定地）';
+p('倉梯柴垣宮')[3]='くらはしのしばかきのみや';
+p('倉梯柴垣宮')[4]='奈良県桜井市倉橋周辺（伝承地）';
+p('難波宮（長柄豊碕宮）')[4]='大阪府大阪市（難波遷都645年、長柄豊碕宮への移転651年／完成652年とする資料）';
+p('朝倉橘広庭宮（行宮）')[4]='福岡県朝倉市周辺（伝承地・正確な場所未確定）';
+p('飛鳥板蓋宮')[4]='奈良県明日香村（飛鳥宮跡の遺構との比定）';
+p('飛鳥浄御原宮')[4]='奈良県明日香村（飛鳥宮跡の遺構との比定）';
+p('後飛鳥岡本宮')[4]='奈良県明日香村（飛鳥宮跡の遺構との比定）';
+p('飛鳥岡本宮')[4]='奈良県明日香村（飛鳥宮跡の遺構との比定）';
+palaceVariants['倉梯柴垣宮']='桜井市表記：クラハシシバガキノミヤ（AK）／古事記：倉椅柴垣宮';
+palaceEvidence['倉梯柴垣宮'].push('AK');
+palaceVariants['訳語田幸玉宮']='桜井市表記：オサダサチタマンミヤ（AK）／古事記：他田宮（おさだのみや）';
+palaceVariants['平城宮']='へいじょうきゅう（現代の遺跡名称）';
+palaceVariants['田中宮']='舒明朝の宮には厩坂宮も記載される（AF）。厩坂宮の年次は未確定のため年別表に追加しない。';
+palaceEvidence['朝倉橘広庭宮（行宮）']=['BK','BF'];palaceEvidence['難波宮（長柄豊碕宮）']=['BA','G','BP'];
+palaceEvidence['百済大井宮']=['AO'];palaceEvidence['磯城嶋金刺宮']=['AF','AU','AO','AK'];
+palaceEvidence['平城宮']=['N','AF'];palaceEvidence['近江大津宮']=['BA','G','AF'];
+palaceEvidence['田中宮']=['G','AF'];palaceEvidence['飛鳥板蓋宮・飛鳥川原宮']=['G','BF','AF'];
+palaceEvidence['小墾田宮']=['G','B','O','BF'];palaceEvidence['飛鳥河辺行宮（皇太子ら）']=['G','BE'];
+palaceEvidence['百済宮']=['G','AF'];palaceEvidence['藤原宮']=['G','O','AF'];
+for(const [n,ids] of Object.entries(palaceEvidence))palaceEvidence[n]=[...new Set(ids.filter(x=>!legacyUnavailable.has(x)))];
+for(const a of officials){if(a[2]==='阿倍内麻呂')a[4]=['BR','BJ','BS'];if(a[2]==='蘇我倉山田石川麻呂')a[4]=['BI','BS'];}
+officials.push([671,672,'大友皇子','太政大臣（671年就任・皇位継承とは区別）',['BE']]);
+// Foreign dates with an identifiable source; do not label other entries as checked.
+const foreignExtra={"china": {"589": ["DP"], "611": ["DC"], "618": ["DP"], "627": ["CA"], "646": ["DD"]}, "korea": {"528": ["CF", "CG"], "660": ["DQ", "BA"], "668": ["DQ"], "676": ["DQ"], "698": ["CB", "CC"]}};
+Object.assign(readings,{'男大迹王':'おほどのおおきみ','重祚':'ちょうそ','首皇子':'おびとのみこ','阿倍倉梯麻呂':'あべのくらはしまろ','鞍作止利':'くらつくりのとり','薬師恵日':'くすしのえにち','葛城皇子':'かつらぎのみこ','藤原宮子':'ふじわらのみやこ','厩坂宮':'うまやさかのみや','倉梯柴垣宮':'くらはしのしばかきのみや','大友皇子':'おおとものみこ'});
+for(const a of palaces)readings[a[2]]=a[3];
+for(const [n,a] of Object.entries(people))readings[n]=a[0].split('／')[0];
+rx=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+events.sort((a,b)=>+a[0]-+b[0]);palaces.sort((a,b)=>a[0]-b[0]);
+// Explicit evidence scopes. Entries without a rechecked item-level source are not represented as verified.
+const reviewGroups={
+ A:'仏教公伝（538年説）|仏教公伝（552年説）|仏殿の造営|崇峻天皇殺害|推古天皇即位|厩戸皇子の国政参画|冠位十二階|十七条憲法|遣隋使派遣|厩戸皇子死去|舒明天皇即位|皇極天皇即位|上宮王家の滅亡|乙巳の変|難波への遷都|遣唐使出発|有間皇子死去|斉明天皇崩御|白村江の戦い|藤原鎌足死去|天智天皇崩御|壬申の乱|天武天皇即位|八色の姓|天武天皇崩御|持統天皇即位|藤原京遷都|文武天皇即位|大宝律令|文武天皇崩御・元明天皇即位|平城京遷都|古事記成立|播磨国風土記の成立（714年説）|日本書紀成立|藤原不比等死去',
+ BA:'継体天皇即位|任那四県の割譲|磐井の乱|丁未の乱|遣隋使|遣隋使帰国|遣隋使派遣|冠位十二階|十七条憲法|乙巳の変|孝徳天皇即位・大化改元|改新政府の人事|難波への遷都|改新の詔|阿倍比羅夫の遠征|白村江の戦い|水城築造|近江遷都|天智天皇即位|天智天皇崩御|庚午年籍|壬申の乱|天武天皇即位|薬師寺建立の発願|律令編纂の命令|八色の姓|天武天皇崩御|飛鳥浄御原令|持統天皇即位|庚寅年籍|藤原京遷都|文武天皇即位|遣唐使派遣',
+ G:'飛鳥寺造営開始|斑鳩宮造営|小墾田宮への移転|坂田寺造営|法隆寺の創建（607年説）|飛鳥岡本宮への移転|田中宮への移転|飛鳥岡本宮焼失|百済大寺造営開始|百済宮への移転|山田寺造営開始|飛鳥板蓋宮への移転|難波への遷都|飛鳥河辺行宮への移動|飛鳥板蓋宮焼失|飛鳥川原宮への移転|後飛鳥岡本宮への移転|近江遷都|飛鳥浄御原宮への移転|薬師寺建立の発願|藤原京の鎮祭|藤原京遷都|平城京遷都|興福寺造営|大安寺の移転|薬師寺・元興寺の移転',
+ N:'飛鳥寺造営開始|厩戸皇子の国政参画|厩戸皇子死去|推古天皇崩御|蘇我馬子死去|遣唐使派遣|山田寺造営開始|改新の詔|庚午年籍|律令編纂の命令|飛鳥浄御原令|和同開珎|平城京への遷都決定|平城京遷都|古事記成立|日本書紀成立|藤原不比等死去',
+ BF:'皇極天皇即位|飛鳥板蓋宮への移転|斉明天皇重祚|飛鳥板蓋宮焼失|飛鳥川原宮への移転|後飛鳥岡本宮への移転|有間皇子死去|斉明天皇崩御',
+ BE:'改新政府の人事|飛鳥河辺行宮への移動|天智天皇即位|大友皇子が太政大臣|天智天皇崩御|藤原鎌足死去',
+ BC:'首皇子立太子|首皇子の政務参画',BD:'軽皇子立太子|文武天皇即位',BQ:'元明天皇譲位・元正天皇即位|首皇子立太子',
+ BB:'法隆寺の創建（607年説）|法隆寺焼失（日本書紀）',BG:'飛鳥寺造営開始|飛鳥寺完成|飛鳥大仏の造像（606年説）',BH:'飛鳥大仏の造像（606年説）',BI:'山田寺造営開始|蘇我倉山田石川麻呂死去',BR:'阿倍内麻呂死去',AC:'七色十三階の冠位',R:'草壁皇子立太子|草壁皇子死去',T:'高市皇子が太政大臣',BO:'継体天皇崩御|継体天皇即位',BT:'五経博士の来倭',Z:'白雉改元',AA:'蘇我馬子死去',AB:'蘇我蝦夷が大臣となる',BM:'興福寺造営',BN:'播磨国風土記の成立（714年説）',BL:'薬師寺建立の発願',Y:'水城築造'
+};
+Object.assign(sources,{
+ BV:['福井県文書館『福井県史』継体天皇の崩年','https://www.library-archives.pref.fukui.lg.jp/fukui/07/kenshi/T1/2a3-01-02-04-01.htm'],
+ BW:['発掘調査報告書『加納古墳群・平石古墳群』大伴氏の考察','https://sitereports.nabunken.go.jp/files/attach/7/7067/5265_4_%E5%8A%A0%E7%B4%8D%E5%8F%A4%E5%A2%B3%E7%BE%A4%E3%83%BB%E5%B9%B3%E7%9F%B3%E5%8F%A4%E5%A2%B3%E7%BE%A4.pdf#page=106'],
+ BX:['桜井市 紀要第11号 p.88（敏達紀・百済大井宮）','https://www.city.sakurai.lg.jp/material/files/group/54/kiyou11.pdf#page=88'],
+ BY:['奈良県立万葉文化館「舒明天皇」：日本書紀等','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=367']
+});
+updateEvent('安閑天皇の治世元年（紀年）',{},['BV','BO']);
+updateEvent('大伴金村失脚',{},['BW']);
+updateEvent('敏達天皇即位',{},['BX','AO']);
+updateEvent('舒明天皇崩御',{},['BY']);
+updateEvent('孝徳天皇崩御',{},['BE','BF']);
+updateEvent('天智天皇即位',{},['BA','BE']);
+personRefs['大伴金村']=['BW','BA','V'];personRefs['舒明天皇']=['BY','H'];
+palaceEvidence['百済大井宮']=['BX','AO'];palaceEvidence['勾金橋宮']=['BV','AI','AF'];
+reviewGroups.BV='安閑天皇の治世元年（紀年）';
+reviewGroups.BW='大伴金村失脚';
+reviewGroups.BX='敏達天皇即位';
+reviewGroups.BY='舒明天皇崩御';
+reviewGroups.BE+='|孝徳天皇崩御';
+
+Object.assign(sources,{
+ CA:['国立国会図書館サーチ「貞観政要1」','https://ndlsearch.ndl.go.jp/books/R000000058-I2692'],
+ CB:['福井県文書館「福井県史」渤海との交流','https://www.library-archives.pref.fukui.lg.jp/fukui/07/kenshi/T1/4-01-05-01-02.htm'],
+ CC:['韓国国立中央博物館 新羅・渤海展示','https://www.museum.go.kr/JPN/contents/J0201031000.do?showHallId=760&showroomCode=DM0010'],
+ CD:['奈良県立万葉文化館「元明天皇」','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=299'],
+ CE:['奈良県立万葉文化館「元正天皇」','https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=296'],
+ CF:['奈良文化財研究所「新羅王京の造営計画についての一考察」','https://repository.nabunken.go.jp/dspace/bitstream/11177/7575/1/BA86039590_1_053_074.pdf#page=12'],
+ CG:['韓国国史編纂委員会 韓国史総説DB（新羅の仏教公認）','https://db.history.go.kr/diachronic/level.do?levelId=hn_016_0020_0030_0020_0030']
+});
+personRefs['元明天皇']=['CD','H','U'];personRefs['元正天皇']=['CE','BQ','H'];
+reviewGroups.CD='元明天皇譲位・元正天皇即位|文武天皇崩御・元明天皇即位';
+reviewGroups.CE='元明天皇譲位・元正天皇即位';
+
+// rc3 — targeted historical and reading corrections; source IDs retained where replaced.
+Object.assign(sources,{
+ BH:['専修大学公開『日本書紀』推古14年4月8日条（606年）',''],
+ BM:['奈良市観光協会「興福寺」：710年の移転','https://narashikanko.or.jp/spot/detail_10029.html'],
+ BN:['兵庫県立歴史博物館「播磨国風土記」：715年前後','https://rekihaku.pref.hyogo.lg.jp/digital_museum/legend3/term/'],
+ CH:['奈良県「興福寺（奈良市）」','https://www.pref.nara.lg.jp/ikasu-nara/bunken/kofukuji/index.html'],
+ CI:['明日香村「坂田寺跡の調査」','https://www.asukamura.jp/gyosei_bunkazai_joho_sakata_1.html'],
+ CJ:['専修大学公開『日本書紀』白雉4年5月12日条',''],
+ CK:['山口大学学術機関リポジトリ「造仏における古代朝鮮三国と日本の遣唐使」','https://petit.lib.yamaguchi-u.ac.jp/16493/files/150410#page=9'],
+ CL:['国立文化財機構 ColBase（ジャパンサーチ）「和同開珎」','https://jpsearch.go.jp/item/cobas-61022'],
+ CM:['国立国会図書館レファレンス協同DB「庚午年籍について知りたい」','https://crd.ndl.go.jp/reference/entry/reference/show?asc=desc&fi=8_33+3_%E4%BA%8B%E5%AE%9F%E8%AA%BF%E6%9F%BB&id=1000103064&lsmp=1&mcbt=200&mcmd=200&mcup=200&oldasc=desc&oldmc=25&oldst=ref_cnt_all&page=ref_view&rnk=1&st=ref_cnt_all'],
+ CN:['福井県文書館「福井県史年表（507〜700年）」：日本書紀等','https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/chrn01.html'],
+ CO:['奈良文化財研究所公開研究報告 p.4（蘇我倉氏）','https://repository.nabunken.go.jp/dspace/bitstream/11177/897/1/BA58070016_005_018.pdf#page=4'],
+ CP:['国立国会図書館サーチ：相原嘉之「国家寺院の誕生と展開」（書誌・原論文参照）','https://ndlsearch.ndl.go.jp/books/R000000004-I032045464'],
+ CQ:['奈良県 世界遺産資料（薬師寺・元興寺、移転先URL）','https://www.pref.nara.lg.jp/documents/6899/whj_vol5jp_web.pdf#page=5'],
+ CR:['兵庫県立図書館「兵庫県内地誌 木版本の復刻・翻刻一覧」','https://www.library.pref.hyogo.lg.jp/siraberu/tyosasiryosyu/mokuhan.html'],
+ CS:['奈良県立万葉文化館「和同開珎」','https://manyo-hyakka.pref.nara.jp/db/detailLink?cls=db_yougo3&pkey=21']
+});
+for(const id of ['BH','BM','BN','CH','CI','CJ','CK','CL','CM','CN','CO','CP','CQ','CR','CS'])recoveredBySearch.add(id);
+for(const id of ['AO','BP','BS','BX'])recoveredBySearch.delete(id); // Windows rc2 HTTP_OK
+updateEvent('飛鳥大仏の造像（606年説）',{5:'日本書紀の推古14年4月条は606年に仏像が完成したと記す。奈良県立万葉文化館は現存する飛鳥大仏を609年完成とする。史料と研究解説の年次差を区別する。'},['BH','BG']);
+updateEvent('坂田寺造営',{4:'鞍作鳥（止利仏師）',5:'日本書紀の推古14年条に、鞍作鳥が賜った田を造営に充てたとある。創建の時期そのものには諸説がある。'},['CI','G']);
+updateEvent('遣唐使出発',{4:'吉士長丹・吉士駒・高田根麻呂・掃守小麻呂',5:'653年に吉士長丹・吉士駒の組と高田根麻呂・掃守小麻呂の組が遣唐使となった。出発時期の詳細は史料・年表により確認を要する。'},['CJ','CK']);
+updateEvent('興福寺造営',{5:'710年の平城遷都に伴い、藤原不比等が前身の厩坂寺を平城京へ移した。藤原氏の氏寺として発展した。'},['BM','CH','G']);
+updateEvent('和同開珎',{5:'708年に発行が始まった古代貨幣。国立文化財機構の資料は「わどうかいちん」「わどうかいほう」の両読を掲載。'},['CL','CS','N']);
+updateEvent('播磨国風土記の成立（714年説）',{5:'財団年表は714年に置く。兵庫県立歴史博物館は715年前後、県立図書館は715年と整理する。成立年は断定しない。'},['A','BN','CR']);
+updateEvent('大安寺の移転',{5:'716年を目安とする。続日本紀の716年条は元興寺と記すが、所在地から大安寺の誤記とする研究がある。建物そのものの移築と断定しない。'},['G','CP']);
+updateEvent('薬師寺・元興寺の移転',{5:'奈良県の資料では両寺とも718年に平城京へ移されたとする。建物そのものの移築とは区別する。'},['G','BL','CQ','CP']);
+updateEvent('律令編纂の命令',{2:'りつりょうへんさんのめいれい'});
+updateEvent('遣隋使派遣',{2:'けんずいしはけん'});
+updateEvent('遣唐使派遣',{2:'けんとうしはけん'});
+updateEvent('蘇我倉山田石川麻呂死去',{2:'そがのくらやまだのいしかわまろしきょ'});
+people['蘇我倉山田石川麻呂'][0]='そがのくらやまだのいしかわまろ／そがのくらやまだいしかわまろ／そがのくらのやまだのいしかわのまろ';
+people['蘇我倉山田石川麻呂'][2]+='。氏名の区切りに基づく別読を研究報告が示す。';
+personRefs['蘇我倉山田石川麻呂'].push('CO');
+Object.assign(readings,{'厩坂寺':'うまやさかでら','鞍作鳥':'くらつくりのとり','和同開珎':'わどうかいちん','播磨国風土記':'はりまのくにふどき','吉士長丹':'きしのながに','吉士駒':'きしのこま','高田根麻呂':'たかだのねまろ','掃守小麻呂':'かにもりのおまろ'});
+Object.assign(reviewGroups,{CH:'興福寺造営',CI:'坂田寺造営',CJ:'遣唐使出発',CK:'遣唐使出発',CL:'和同開珎',CM:'庚午年籍|庚寅年籍',CN:'庚寅年籍',CO:'蘇我倉山田石川麻呂死去|山田寺造営開始|改新政府の人事',CP:'大安寺の移転|薬師寺・元興寺の移転',CQ:'薬師寺・元興寺の移転',CR:'播磨国風土記の成立（714年説）',CS:'和同開珎'});
+reviewGroups.BL+='|薬師寺・元興寺の移転';
+// rc4 — final differential corrections (2026-12-16 JST).
+Object.assign(sources,{"CT":["興福寺発掘調査概報I（伽藍造営）","https://sitereports.nabunken.go.jp/files/attach/24/24779/18328_1_%E8%88%88%E7%A6%8F%E5%AF%BA.pdf#page=10"],"CU":["奈良県「飛鳥浄御原宮（飛鳥宮跡）」","https://www.pref.nara.lg.jp/narakikimanyo/2848.html"],"CV":["奈良県「持統天皇ストーリー」","https://www.pref.nara.lg.jp/narakikimanyo/2856.html"],"CW":["枚方市「樟葉宮跡の杜」：伝承地・男大迹王の読み","https://www.city.hirakata.osaka.jp/0000000636.html"],"CX":["山口県文書館「大化の改新」","https://archives.pref.yamaguchi.lg.jp/user_data/upload/File/ags/1-2-2-010.pdf#page=1"],"CY":["河内長野市「くろまろ塾について」","https://www.city.kawachinagano.lg.jp/site/kiccs/68031.html"],"CZ":["國學院大學 古事記宮都データベース（読み・比定地）","https://kojiki.kokugakuin.ac.jp/kyuto/?lang=ja"],"DA":["奈良県立万葉文化館「持統天皇」","https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=457"],"DB":["枚方市議会報 広報資料「継体天皇」","https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000000/367/77401.pdf#page=1"]});
+for(const id of ['CT','CU','CV','CW','CX','CY','CZ','DA','DB'])recoveredBySearch.add(id);
+
+updateEvent('興福寺造営',{5:'710年の平城遷都に際し藤原不比等が前身の厩坂寺を平城京へ移したとされる。造営の具体的な開始年は不明で、伽藍が710年に完成したわけではない。藤原氏の氏寺として発展した。'},['BM','CH','G','CT']);
+updateEvent('飛鳥浄御原宮への移転',{5:'壬申の乱後、大海人皇子が岡本宮を経て宮室を整えた。飛鳥浄御原宮という名称は686年の命名記事に基づく。年表では遡ってこの名称を用いる。'},['G','CU']);
+updateEvent('継体天皇即位',{5:'大伴金村らによる擁立。古代の紀年には諸説がある。男大迹王の読みは、おおどのおおきみ・おほどのおおきみ等。'},['BA','BO','CW','DB']);
+updateEvent('改新政府の人事',{5:'日本書紀によれば、中大兄皇子が皇太子、阿倍内麻呂が左大臣、蘇我倉山田石川麻呂が右大臣、中臣鎌足が内臣、高向玄理・僧旻が国博士とされた。内臣はうちつおみ・ないしん、国博士はくにはかせ・くにのはかせとも読む。'},['BA','BE','CO','CX','CY']);
+people['蘇我倉山田石川麻呂'][2]=people['蘇我倉山田石川麻呂'][2].replace('。。','。');
+people['元明天皇'][2]+=' 阿閇皇女には「あへ」「あべ」の読みがあり、万葉文化館は異表記も示す。';
+personRefs['持統天皇'].push('CV','DA');
+personRefs['大伴金村'].push('CW');
+personRefs['高向玄理'].push('CY');
+personRefs['僧旻'].push('CY');
+personRefs['中臣鎌足'].push('CX');
+palaceEvidence['樟葉宮'].push('CW');
+palaceEvidence['飛鳥浄御原宮'].push('CU');
+palaceEvidence['飛鳥岡本宮'].push('CU');
+palaceEvidence['飛鳥板蓋宮'].push('CU');
+palaceEvidence['後飛鳥岡本宮'].push('CU');
+palaceVariants['飛鳥浄御原宮']='あすかきよみはらのみや（CU）／名称は686年の命名記事。年表は遡及表記。';
+for(const n of ['泊瀬列城宮','磐余玉穂宮','勾金橋宮','檜隈廬入野宮','倉梯柴垣宮','小墾田宮'])palaceEvidence[n].push('CZ');
+officials.find(a=>a[2]==='中臣鎌足')[4].push('CX');
+officials.find(a=>a[2]==='高向玄理・僧旻')[4].push('CY');
+Object.assign(readings,{'男大迹王':'おおどのおおきみ／おほどのおおきみ','阿閇皇女':'あべのひめみこ／あへのひめみこ','国博士':'くにはかせ／くにのはかせ','内臣':'うちつおみ／ないしん','朱鳥':'しゅちょう／あかみとり'});
+delete readings['難波（長柄豊碕宮は651年完成）']; // retired rc1 label, never rendered by final palace data
+Object.assign(reviewGroups,{CT:'興福寺造営',CU:'飛鳥浄御原宮への移転',CW:'継体天皇即位',DB:'継体天皇即位',CX:'改新政府の人事',CY:'改新政府の人事'});
+rx=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+// rc5: rc4 Windows HTTP_OK evidence; only CQ and CT were replaced.
+for(const id of ["BH", "CI", "CJ", "CH", "CK", "BM", "CN", "CO", "CL", "CR", "CV", "CU", "CS", "CW", "CY", "CX", "DA", "DB", "CM", "BN", "CZ", "CP"])recoveredBySearch.delete(id);
+// rc7 rights: no commercial-dictionary URLs or non-cleared direct links in the public app.
+const rightsWithheld=new Set(["B", "I", "AC", "BH", "CJ"]);
+const newRightsLinks=["R", "T", "AA", "AB", "AE", "AL", "AM", "AR", "AU", "AV", "BO", "BV", "BR", "BW", "CX", "CY"];
+Object.assign(sources,{"DC": ["国際日本文化研究センター公開論文（隋の対高句麗戦期）", "https://nichibun.repo.nii.ac.jp/record/2925/files/kosh_021__417__411_420__417_426.pdf#page=6"], "DD": ["佛教大学公開博士論文（大唐西域記の成立年）", "https://archives.bukkyo-u.ac.jp/rp-contents/HB/A097/HBA0971L001.pdf#page=16"]});
+newRightsLinks.push("CK","DC","DD");
+for(const id of newRightsLinks)recoveredBySearch.add(id);
+// These citations support the stated form, not all variants or all historical fields.
+palaces.find(a=>a[2]==='訳語田幸玉宮')[3]='おさださきたまのみや';
+palaces.find(a=>a[2]==='訳語田幸玉宮')[4]='奈良県桜井市戒重・太田周辺（比定説）';
+readings['訳語田幸玉宮']='おさださきたまのみや';
+palaceVariants['訳語田幸玉宮']='桜井市資料：おさださきたまのみや（AL）／桜井市表記：オサダサチタマンミヤ（AK）／古事記：他田宮（おさだのみや）';
+palaces.find(a=>a[2]==='磐余池辺双槻宮')[3]='いわれいけのべのなみつきのみや';
+readings['磐余池辺双槻宮']='いわれいけのべのなみつきのみや';
+palaceVariants['磐余池辺双槻宮']='奈良県資料の採用読み（AM）。所在地は伝承・推定';
+palaceVariants['磯城嶋金刺宮']='桜井市表記：シキシマカナサシノミヤ（AU）／採用読みの助詞は別途確認';
+events.find(a=>a[1]==='草壁皇子立太子')[5]='日本書紀の天武10年（681）に基づく。別史料には天武12年（683）とする記載もある。';
+events.find(a=>a[1]==='改新政府の人事')[5]='日本書紀によれば、中大兄皇子が皇太子、阿倍内麻呂が左大臣、蘇我倉山田石川麻呂が右大臣、中臣鎌足が内臣、高向玄理・僧旻が国博士とされた。内臣の読みはうちつおみ、国博士はくにのはかせ（CX・CY）。ほかの読みは独立根拠確認待ち。';
+const reviewedEventRefs={};
+for(const [id,names] of Object.entries(reviewGroups))for(const n of names.split('|'))(reviewedEventRefs[n]??=[]).push(id);
+const pendingEvents=events.filter(a=>!reviewedEventRefs[a[1]]?.length).map(a=>a[1]);
+
+function foreignIds(y,k){return foreignExtra[k]?.[y]??[]}
+function sourceLink(id){const a=sources[id];if(!a)return '参照先未登録';const label='['+id+'] '+a[0];return rightsWithheld.has(id)?label+'（書誌参照・リンク掲載保留）':legacyUnavailable.has(id)?label+'（旧版URL・今回取得不可）':'<a href="'+a[1]+'" target="_blank" rel="noopener">'+label+'</a>'+(recoveredBySearch.has(id)?' <small>Web資料参照・Windows疎通未確認</small>':'');}
+
+// QA-010: scoped factual checks and independent reading corrections.
+Object.assign(sources,{"DE": ["国立国会図書館サーチ：田村円澄「陰陽寮成立以前」（書誌・原論文参照）", "https://ndlsearch.ndl.go.jp/books/R000000004-I661882"], "DF": ["柏原市「聖徳太子と龍田道」", "https://www.city.kashiwara.lg.jp/docs/2022033100012/"], "DG": ["明日香村「飛鳥宮跡保存活用構想検討報告書」", "https://www.asukamura.jp/files/bunkazai_asukakyu.pdf#page=5"], "DH": ["奈良県立万葉文化館「古事記」", "https://manyo-hyakka.pref.nara.jp/db/detail?cls=db_yougo3&pkey=24"], "DI": ["奈良県立万葉文化館「藤原不比等」", "https://manyo-hyakka.pref.nara.jp/db/dicDetail?cls=d_utabito&dataId=597"], "DJ": ["国立国会図書館サーチ：相原嘉之「国家寺院の誕生と展開」（書誌・原論文参照）", "https://ndlsearch.ndl.go.jp/books/R000000004-I032045464"]});
+newRightsLinks.push("DE","DF","DG","DH","DI","DJ");
+for(const id of newRightsLinks)recoveredBySearch.add(id);
+reviewedEventRefs["五経博士の来倭"]=[...new Set([...(reviewedEventRefs["五経博士の来倭"]||[]),...["DE"]])];
+reviewedEventRefs["斑鳩宮造営"]=[...new Set([...(reviewedEventRefs["斑鳩宮造営"]||[]),...["DF"]])];
+reviewedEventRefs["飛鳥板蓋宮への移転"]=[...new Set([...(reviewedEventRefs["飛鳥板蓋宮への移転"]||[]),...["DG"]])];
+reviewedEventRefs["後飛鳥岡本宮への移転"]=[...new Set([...(reviewedEventRefs["後飛鳥岡本宮への移転"]||[]),...["DG"]])];
+reviewedEventRefs["古事記成立"]=[...new Set([...(reviewedEventRefs["古事記成立"]||[]),...["DH"]])];
+reviewedEventRefs["藤原不比等死去"]=[...new Set([...(reviewedEventRefs["藤原不比等死去"]||[]),...["DI"]])];
+reviewedEventRefs["大安寺の移転"]=[...new Set([...(reviewedEventRefs["大安寺の移転"]||[]),...["DJ"]])];
+reviewedEventRefs["文武天皇崩御・元明天皇即位"]=[...new Set([...(reviewedEventRefs["文武天皇崩御・元明天皇即位"]||[]),...["BD", "U"]])];
+reviewedEventRefs["元明天皇譲位・元正天皇即位"]=[...new Set([...(reviewedEventRefs["元明天皇譲位・元正天皇即位"]||[]),...["U", "CE"]])];
+reviewedEventRefs["遣隋使"]=[...new Set([...(reviewedEventRefs["遣隋使"]||[]),...["CK"]])];
+reviewedEventRefs["遣隋使派遣"]=[...new Set([...(reviewedEventRefs["遣隋使派遣"]||[]),...["CK"]])];
+reviewedEventRefs["遣隋使帰国"]=[...new Set([...(reviewedEventRefs["遣隋使帰国"]||[]),...["CK"]])];
+reviewedEventRefs["遣唐使派遣"]=[...new Set([...(reviewedEventRefs["遣唐使派遣"]||[]),...["CK"]])];
+events.find(a=>a[1]==='律令編纂の命令')[4]='天武天皇';
+events.find(a=>a[1]==='律令編纂の命令')[5]='681年に律令編纂を命じる。同日の草壁皇子立太子は別項。';
+palaceVariants['飛鳥板蓋宮']='文化庁の指定名の読み：あすかいたぶきのみや。助詞を含む採用読みもある。';
+palaceVariants['飛鳥板蓋宮・飛鳥川原宮']=palaceVariants['飛鳥板蓋宮'];
+personRefs['藤原不比等']=[...new Set([...(personRefs['藤原不比等']||[]),'DI'])];personRefs['太安万侶']=[...new Set([...(personRefs['太安万侶']||[]),'DH'])];
+
+// QA-011: final evidence scope; uncertain readings remain visibly provisional.
+Object.assign(sources,{"DK": ["国立天文台研究報告「七世紀の日本書紀の巻分類の事例 I.」654年記事", "https://www.nao.ac.jp/contents/about/reports/report-naoj/13-34-4.pdf#page=15"], "DL": ["明日香村「飛鳥宮跡保存活用構想検討報告書」関連遺跡表", "https://www.asukamura.jp/files/bunkazai_asukakyu.pdf#page=28"], "DM": ["教育学研究（聖徳太子の政治的地位についての考察）", "https://www.jstage.jst.go.jp/article/kyoiku1932/21/5/21_5_44/_pdf/-char/ja#page=4"], "DN": ["北九州市立大学学術リポジトリ公開論文（日本書紀推古15・16年条）", "https://kitakyu.repo.nii.ac.jp/record/743/files/%28SDK001005SH%29%E5%AD%AB%E8%88%AA.pdf#page=114"], "DO": ["宇陀市文化財課「壬申の乱年表」", "https://www.city.uda.lg.jp/soshiki/41/3541.html"]});
+newRightsLinks.push(...["DK", "DL", "DM", "DN", "DO"]);for(const id of newRightsLinks)recoveredBySearch.add(id);
+// QA-012: rc10 Windows HTTP_OK, same URLs; recheck replacement bibliographic links only.
+for(const id of ["CQ", "CT", "R", "T", "AA", "AB", "AE", "AL", "AM", "AR", "AU", "AV", "BO", "BV", "BR", "BW", "CX", "CY", "CK", "DC", "DD", "DF", "DG", "DH", "DI", "DK", "DL", "DM", "DN", "DO"])recoveredBySearch.delete(id);
+for(const id of ["DE","CP","DJ"])recoveredBySearch.delete(id);
+Object.assign(sources,{"DP": ["メトロポリタン美術館「China, 500–1000 A.D.」", "https://www.metmuseum.org/zh/toah/ht/06/eac.html"], "DQ": ["李相勲「羅唐戦争の終結について」学習院大学東洋文化研究所アジア文化研究プロジェクト ニュース第3号 p.11", ""], "DR": ["上田市立信濃国分寺資料館『解説信濃国分寺跡』仏教伝来の項", ""], "DS": ["中央学院大学機関リポジトリ「新羅と古代日本における仏教の伝来（その二）」p.57", ""], "DT": ["国土交通省ウェブサイト「飛鳥時代の関係人物」刑部親王の項", "https://www.mlit.go.jp/common/001040821.pdf#page=30"]});
+for(const id of ["DQ","DR","DS"])rightsWithheld.add(id);
+// Independently anchored historical facts; no reproduction of reference text.
+
+for(const [name,ids] of Object.entries({'仏教公伝（538年説）':['DR'],'仏教公伝（552年説）':['DR'],'仏殿の造営':['DS'],'崇峻天皇殺害':['BA'],'推古天皇即位':['H','BA'],'舒明天皇即位':['H'],'上宮王家の滅亡':['BA'],'大宝律令':['DT']}))reviewedEventRefs[name]=ids;
+
+
+events.find(a=>a[1]==='大伴金村失脚')[5]='日本書紀の欽明元年（540年に比定）の記事に基づく。出仕しなくなったとされるが、退場の経緯・紀年の詳細は未確定。';
+events.find(a=>a[1]==='飛鳥河辺行宮への移動')[5]='653年に中大兄皇子らが飛鳥へ移る。日本書紀の河辺行宮への移居記事は654年にもある。宮名の読みは参考、比定地は未確定。孝徳天皇の難波宮とは別。';
+reviewedEventRefs['飛鳥河辺行宮への移動'].push('DK','DL','DO');
+const kawabe=palaces.find(a=>a[2]==='飛鳥河辺行宮（皇太子ら）');
+kawabe[1]=654;kawabe[4]='明日香村稲渕付近（比定説）・読みは参考・孝徳天皇の宮とは別';
+palaceEvidence[kawabe[2]].push('DK','DL');
+palaceVariants[kawabe[2]]='参考読み：あすかのかわべのかりみや。機関資料による確定未了。654年にも移居記事。';
+people['厩戸皇子'][2]='日本書紀は推古朝の政務参加を伝える。後世の皇太子・摂政制度と同じとは限らない。';
+personRefs['厩戸皇子'].push('DM');
+people['小野妹子'][1]='蘇因高（日本書紀が伝える呼称）';
+people['小野妹子'][2]='607・608年の使節。蘇因高は日本書紀の記載であり、隋書の表記とは断定しない。';
+personRefs['小野妹子'].push('DN');
+people['中大兄皇子'][1]='天智天皇・葛城皇子（読みは未確定）';
+delete readings['葛城皇子']; // alias retained, unverified ruby not asserted
+rx=new RegExp(Object.keys(readings).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+
+let selected=592;
+const years=Array.from({length:221},(_,i)=>{let y=i+500;return {y,r:rulers.filter(a=>a[0]<=y&&a[1]>=y),p:palaces.filter(a=>a[0]<=y&&a[1]>=y),e:events.filter(a=>+a[0]===y),f:[china[y],korea[y]].filter(Boolean).join('・'),h:heirInfo(y),pol:officials.filter(a=>a[0]<=y&&a[1]>=y)}});
+const dateLabel=d=>annotate(gengo(d.y))+'<br><small>'+(d.r.length?d.r.map(a=>a[2].replace('天皇','')+'：'+rulerYear(a,d.y)).join('／'):'治世・未確認')+'</small>'+(reignUncertain(d.y)?'<small class="reading-note">紀年に異説（詳細）</small>':'');
+const heirText=d=>annotate(d.h[0])+'<br><small>'+annotate(d.h[1])+'</small>';
+const peopleCard=(n,a)=>'<details class="person"><summary>'+rub(n,a[0].split('／')[0])+'</summary><p>読み：'+a[0]+'<br>別名・関連名：'+annotate(a[1])+'<br>'+annotate(a[2])+'</p>'+showRef(personRefs[n],'人物の概要・系譜（読みは別途照合を含む）')+'</details>';
+function detail(d){selected=d.y;$('jump').value=d.y;$('detail').innerHTML=
+ '<button id="closeDetail" aria-label="詳細を閉じる">閉じる ×</button><small>'+annotate(eraName(d.y))+'</small><h2>'+d.y+'年</h2><p>'+dateLabel(d)+'</p>'+
+ '<h3>天皇・統治者</h3>'+(reignUncertain(d.y)?'<p class="reading-note">'+reignUncertain(d.y)+'</p>':'')+(d.r.map(a=>'<section class="detail-item">'+rulerText(a)+'（'+a[4]+'・'+group(a)+(rulerAge(a,d.y)||'・年齢未収録')+'）<br><small>'+(a[0]===500?'500（在位開始は499年説）':a[0])+'〜'+(a[1]===720?'720（在位は724年まで）':a[1])+'年（年単位の収録範囲、異説あり）</small>'+(generation(a)?showRef(['H'],'代数・系譜'):'')+showRef(a[0]<592?(a[2]==='継体天皇'||a[2]==='安閑天皇'?['H','BO']:['H']):a[4]==='女'&&generation(a)?['H','I','BA','BQ']:['H','BA','BQ'],'在位の参考（暦法・異説に注意）')+((confirmedBirth.has(a[2])||a[2]==='天武天皇')?showRef(birthRefs[a[2]]||earlyBirthRefs[a[2]],historicalBirthNote(a)):'' )+'</section>').join('')||'未確認')+
+ '<h3>皇太子・後継者</h3><p>'+heirText(d)+'</p>'+showRef(d.h[2],'立太子・政治上の地位')+
+ '<h3>主要政治担当者</h3>'+(d.pol.map(a=>'<section class="detail-item">'+annotate(a[2])+'：'+annotate(a[3])+showRef(a[4],'役職・人事')+'</section>').join('')||'未収録（不在ではない）')+
+ '<h3>宮都・所在地</h3>'+(d.p.map(a=>'<section class="detail-item">'+rub(a[2],a[3])+'<br><small>'+annotate(a[4])+'</small>'+palaceReading(a)+'<br>'+mapLink(a)+showRef(pRef(a),'宮名・時期・関連遺跡')+'</section>').join('')||'未確認')+
+ '<h3>出来事・関係者</h3>'+(d.e.map(a=>'<section><h4>'+rub(a[1],a[2].split('／')[0])+'</h4><small>'+a[3]+'・読み：'+a[2]+'</small><p>'+annotate(a[5])+'</p><p>関係者：'+annotate(a[4])+'</p>'+showRef(reviewedEventRefs[a[1]]||eventRefs(a),reviewedEventRefs[a[1]]?.length?'年・概要の照合資料（一部記述・読みは未校訂）':'参照候補・年と概要の再照合待ち')+(!eventRefs(a).length&&evidence[a[1]]?.length?'<details><summary>旧版の参照候補（未再照合）</summary>'+showRef(evidence[a[1]],'参考候補')+'</details>':'')+'</section>').join('')||'未収録')+
+ '<h3>中国</h3>'+east(d,'china')+(foreignIds(d.y,'china').length?showRef(foreignIds(d.y,'china'),'年・概要'):'')+'<h3>朝鮮半島・周辺</h3>'+east(d,'korea')+(foreignIds(d.y,'korea').length?showRef(foreignIds(d.y,'korea'),'年・概要'):'')+
+ '<h3>関連人物・読みの異説</h3>'+(Object.entries(people).filter(([n,a])=>JSON.stringify(d).includes(n)).map(([n,a])=>peopleCard(n,a)).join('')||'未収録');
+ $('closeDetail').onclick=()=>setOpen(false);document.querySelectorAll('tr[data-y]').forEach(t=>t.classList.toggle('active',+t.dataset.y===selected));$('detail').scrollTop=0;
+}
+const hidden=new Set();
+function applyColumns(){document.querySelectorAll('table tr').forEach(tr=>Array.from(tr.children).forEach((c,i)=>c.hidden=tr.children.length===10&&hidden.has(i)))}
+function setOpen(v){document.querySelector('.layout').classList.toggle('open',v);$('detailToggle').textContent=v?'詳細を閉じる':'詳細を開く';$('detailToggle').setAttribute('aria-expanded',String(v))}
+function normalizeSearch(s){return s.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/\s+/g,'').toLowerCase()}
+function searchable(d){let raw=JSON.stringify(d)+eraName(d.y)+gengo(d.y)+d.p.map(a=>palaceVariants[a[2]]||'').join(' ');return(raw+Object.entries(readings).filter(([n])=>raw.includes(n)).map(([n,r])=>r).join(' ')+Object.entries(people).filter(([n])=>raw.includes(n)).map(([n,a])=>a.join(' ')).join(' ')).toLowerCase()}
+function render(){let q=normalizeSearch($('q').value.trim());let ds=years.filter(d=>(!$('ruler').value||d.r.some(a=>a[2]===$('ruler').value))&&(!$('era').value||eraName(d.y)===$('era').value)&&(!$('major').checked||d.e.length||d.f)&&(!$('category').value||d.e.some(a=>a[3]===$('category').value))&&(!q||(/^\d{3,4}年?$/.test(q)?d.y===parseInt(q,10):normalizeSearch(searchable(d)).includes(normalizeSearch(q)))));
+ $('count').textContent=ds.length+' / 221年';$('rows').innerHTML=ds.map(d=>'<tr data-y="'+d.y+'"><td><span class="era '+(d.y<592?'kofun':d.y>=710?'nara':'')+'">'+annotate(eraName(d.y))+'</span></td><td><button data-year="'+d.y+'">'+d.y+'</button></td><td>'+dateLabel(d)+'</td><td>'+(d.r.map(a=>'<div class="'+(a[4]==='女'?'female':'male')+'">'+rulerText(a)+' <small>'+a[4]+' '+group(a)+rulerAge(a,d.y)+'</small></div>').join('')||'未確認')+'</td><td>'+heirText(d)+'</td><td>'+(d.pol.map(a=>'<div>'+annotate(a[2])+'<br><small>'+annotate(a[3])+'</small></div>').join('')||'—')+'</td><td>'+(d.p.map(a=>'<div>'+rub(a[2],a[3])+'<br><small>'+annotate(a[4])+'</small></div>').join('')||'未確認')+'</td><td>'+(d.e.map(a=>'<div>'+rub(a[1],a[2].split('／')[0])+' '+sourceBadge(reviewedEventRefs[a[1]]||eventRefs(a),!!reviewedEventRefs[a[1]]?.length)+'<br><small>'+annotate(a[4])+'</small></div>').join('')||'—')+'</td><td>'+east(d,'china')+'</td><td>'+east(d,'korea')+'</td></tr>').join('')||'<tr><td class="table-empty" colspan="10">該当する年がありません。</td></tr>';if(ds.length)detail(ds.find(d=>d.y===selected)||ds[0]);else {$('detail').innerHTML='<button id="closeDetail">閉じる ×</button><p>該当なし</p>';$('closeDetail').onclick=()=>setOpen(false);}applyColumns();}
+function jumpTo(y){if(!Number.isInteger(y)||y<500||y>720){$('jump').setCustomValidity('500〜720年を入力してください');$('jump').reportValidity();return} $('jump').setCustomValidity('');let t=document.querySelector('[data-y="'+y+'"]');if(!t){clearFilters();render();t=document.querySelector('[data-y="'+y+'"]')}detail(years.find(d=>d.y===y));const sc=document.querySelector('.scroll');sc.scrollTop+=t.getBoundingClientRect().top-sc.getBoundingClientRect().top-sc.querySelector('thead').offsetHeight;}
+function clearFilters(){['era','q','ruler','category'].forEach(id=>$(id).value='');$('major').checked=false}
+$('rows').onclick=e=>{let t=e.target.closest('tr[data-y]');if(t){detail(years.find(d=>d.y===+t.dataset.y));setOpen(true)}};
+for(const id of ['era','major','q','ruler','category'])$(id).addEventListener('input',render);
+$('ruby').onchange=()=>document.body.classList.toggle('noruby',!$('ruby').checked);
+$('reset').onclick=()=>{clearFilters();$('ruby').checked=true;document.body.classList.remove('noruby','standard','dark');$('standard').checked=$('dark').checked=false;hidden.clear();document.querySelectorAll('#columnOptions input').forEach(c=>c.checked=true);selected=592;setOpen(false);render();jumpTo(592)};
+rulers.forEach(a=>{let o=document.createElement('option');o.value=o.textContent=a[2];$('ruler').append(o)});
+[...new Set(events.map(a=>a[3]))].sort().forEach(c=>{let o=document.createElement('option');o.value=o.textContent=c;$('category').append(o)});
+document.querySelectorAll('th').forEach((th,i)=>{if(i===1)return;let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;c.onchange=()=>{c.checked?hidden.delete(i):hidden.add(i);applyColumns()};l.append(c,' '+th.textContent);$('columnOptions').append(l)});
+$('go').onclick=()=>jumpTo(Number($('jump').value.normalize('NFKC')));$('jump').oninput=()=>$('jump').setCustomValidity('');$('jump').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('detailToggle').onclick=()=>setOpen(!document.querySelector('.layout').classList.contains('open'));$('standard').onchange=()=>document.body.classList.toggle('standard',$('standard').checked);$('dark').onchange=()=>document.body.classList.toggle('dark',$('dark').checked);
+function showCatalog(title,html){setOpen(true);$('detail').innerHTML='<button id="closeDetail">閉じる ×</button><h2>'+title+'</h2>'+html;$('closeDetail').onclick=()=>{render();setOpen(false)};$('detail').scrollTop=0}
+$('catalog').onclick=()=>showCatalog('人物・系譜','<p>主要な皇族の系譜（抜粋）</p><p>'+annotate('舒明天皇 ＋ 皇極天皇')+'<br>　├ '+annotate('天智天皇')+'<br>　│　├ '+annotate('持統天皇')+'<br>　│　└ '+annotate('元明天皇')+'<br>　└ '+annotate('天武天皇')+'<br>'+annotate('天武天皇 ＋ 持統天皇')+'<br>　└ '+annotate('草壁皇子 ＋ 元明天皇')+'<br>　　　├ '+annotate('元正天皇')+'<br>　　　└ '+annotate('文武天皇')+'</p>'+showRef(['H','R','U'],'系譜')+'<h3>人物一覧（'+Object.keys(people).length+'件）</h3>'+Object.entries(people).map(([n,a])=>peopleCard(n,a)).join(''));
+$('palaceCatalog').onclick=()=>showCatalog('宮都・宮殿一覧',palaces.slice().sort((a,b)=>a[0]-b[0]).map(a=>'<section class="palace-row"><h3>'+rub(a[2],a[3])+'</h3><p>'+a[0]+'〜'+a[1]+'年（年単位の収録範囲）<br>'+annotate(a[4])+palaceReading(a)+'</p>'+showRef(pRef(a),'宮の関連資料')+'<p>'+mapLink(a)+'</p><button data-palace-year="'+a[0]+'">年表へ</button></section>').join(''));
+$('sourceCatalog').onclick=()=>showCatalog('出典一覧','<p>関連出典を登録した国内事項：'+events.filter(a=>reviewedEventRefs[a[1]]?.length).length+' / '+events.length+'件。全項目の逐条校訂ではありません。参照候補・旧版URL・書誌のみの項目を含みます。同一URLのIDは同一資料で、別個の根拠として数えません。</p><p>出典：「福井県史年表データセット」（福井県文書館、<a href="https://www.library-archives.pref.fukui.lg.jp/fukui/07/nenpyo/rekishi/dataset.html" target="_blank" rel="noopener">利用条件</a>・<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）・奈良県立万葉文化館「万葉百科」ほか。AHEが資料を参照して独自整理・編集。資料提供元による公認を意味しません。資料本文・図版の再配布や第三者資料へのライセンス付与は行いません。</p>'+Object.entries(sources).map(([id])=>'<p>'+sourceLink(id)+'</p>').join(''));
+$('detail').addEventListener('click',e=>{if(e.target.dataset.palaceYear){clearFilters();render();jumpTo(+e.target.dataset.palaceYear)}});
+render();jumpTo(592);
+</script></html>
